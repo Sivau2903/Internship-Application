@@ -1,0 +1,46 @@
+﻿@model List<Internship.Models.U2UCoursesVM>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Course</th>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
+                <th>Sun</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model == null || !Model.Any())
+            {
+                <tr>
+                    <td colspan="9" class="text-muted text-center">
+                        No courses found.
+                    </td>
+                </tr>
+            }
+            else
+            {
+                foreach (var c in Model)
+                {
+                    <tr>
+                        <td class="text-start fw-bold">@c.CourseName</td>
+                        <td>@(c.Monday ?? 0)</td>
+                        <td>@(c.Tuesday ?? 0)</td>
+                        <td>@(c.Wednesday ?? 0)</td>
+                        <td>@(c.Thursday ?? 0)</td>
+                        <td>@(c.Friday ?? 0)</td>
+                        <td>@(c.Saturday ?? 0)</td>
+                        <td>@(c.Sunday ?? 0)</td>
+                        <td class="fw-bold">@c.TotalWeeklyHours</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

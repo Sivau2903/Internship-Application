@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="febd540507fc4329a029b77e47940d5b" Name="Diagram1">
+        <EntityTypeShape EntityType="ICFAISMSModel.tblBranch" Width="1.5" PointX="3" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblCategory" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblCourse" Width="1.5" PointX="6" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblEmployee" Width="1.5" PointX="6" PointY="23.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblProgramLevel" Width="1.5" PointX="3" PointY="30" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblProgramMaster" Width="1.5" PointX="8.25" PointY="20.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblSchool" Width="1.5" PointX="3" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblUniversity" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblUserSchool" Width="1.5" PointX="8.25" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblUserUniversity" Width="1.5" PointX="3" PointY="21.75" IsExpanded="true" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblBranch_Program" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblBranch_tblSchools" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblBranch_University" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_Course_ProgramMaster" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_Course_University" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblCourse_tblEmployee" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblCourse_tblSchools" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblCourse_University" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblProgramMaster_tblEmployee" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_ProgramLevel_University" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_ProgramMaster_ProgramLevel" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblProgramLevel_University" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_ProgramMaster_University" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblProgramMaster_tblSchools" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblProgramMaster_University" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblDepartment_University" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblUserSchools_tblSchools" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblUserSchools_tblUniversity" ManuallyRouted="false" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblUserUniversities_tblUniversity" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblFacultyCourseAssignment" Width="1.5" PointX="11.25" PointY="12.5" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblCourse" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblSchools" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblUniversity" />
+        <EntityTypeShape EntityType="ICFAISMSModel.U2UVirtualTeaching" Width="1.5" PointX="5.25" PointY="10.125" />
+        <EntityTypeShape EntityType="ICFAISMSModel.U2UVirtualTeachingCourse" Width="1.5" PointX="11.25" PointY="18.5" />
+        <AssociationConnector Association="ICFAISMSModel.FK_U2UVirtualTeaching_tblSchools" />
+        <AssociationConnector Association="ICFAISMSModel.FK_U2UVirtualTeaching_tblUniversity" />
+        <AssociationConnector Association="ICFAISMSModel.FK_U2UVirtualTeachingCourse_U2UVirtualTeaching" />
+        <AssociationConnector Association="ICFAISMSModel.FK_U2UVirtualTeachingCourse_tblCourse" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblSpecialization" Width="1.5" PointX="13.5" PointY="17.125" />
+        <AssociationConnector Association="ICFAISMSModel.FK_Specialization_Branch" />
+        <AssociationConnector Association="ICFAISMSModel.FK_Specialization_Program" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblSpecialization_tblSchools" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblSpecialization_tblUniversity" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblState" Width="1.5" PointX="3.375" PointY="0.75" />
+        <EntityTypeShape EntityType="ICFAISMSModel.tblUser" Width="1.5" PointX="0.75" PointY="15" />
+        <AssociationConnector Association="ICFAISMSModel.FK_U2UVirtualTeaching_tblUsers" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblEmployee_tblUsers" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblUsers" />
+        <AssociationConnector Association="ICFAISMSModel.FK_Department_HOD" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblUserSchools_tblUsers" />
+        <AssociationConnector Association="ICFAISMSModel.FK_tblUserUniversities_tblUsers" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

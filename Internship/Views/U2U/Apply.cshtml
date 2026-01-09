@@ -1,0 +1,374 @@
+﻿@model Internship.Models.U2UVirtualTeachingViewModel
+
+@{
+    ViewBag.Title = "U2U Virtual Teaching";
+    Layout = "~/Views/Shared/_U2ULayout.cshtml";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Success!</strong> @TempData["Success"]
+
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Error!</strong> @TempData["Message"]
+
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            <h5 class="mb-0">U2U Virtual Teaching Entry</h5>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm("Create", "U2U", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <!-- USER & PROGRAM DETAILS -->
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <div class="form-floating">
+                            @Html.DropDownListFor(
+         m => m.SelectedUniversityId,
+         Model.Universities ?? new List<SelectListItem>(),
+         "Select University",
+         new { @class = "form-select", id = "UniversityId" })
+
+                            <label>University</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        @*<label class="fw-bold">Assigned Courses</label>*@
+
+                        <div class="dropdown" style="width:100%">
+                            <button class="btn btn-outline-primary dropdown-toggle w-100 text-start"
+                                    type="button"
+                                    @*id="courseDropdown"*@
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                Select Assigned Courses
+                            </button>
+
+                            <ul class="dropdown-menu w-100 p-3" aria-labelledby="courseDropdown" style="max-height: 250px; overflow-y: auto;">
+                                @foreach (var course in Model.FacultyAssignedCourses)
+                                {
+                                    <li>
+                                        <div class="form-check">
+                                            <input class="form-check-input course-checkbox"
+                                                   type="checkbox"
+                                                   name="SelectedCourseIds"
+                                                   value="@course.Value"
+                                                   data-course-name="@course.Text"
+                                                   id="course_@course.Value" />
+
+                                            <label class="form-check-label" for="course_@course.Value">
+                                                @course.Text
+                                            </label>
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <!-- WEEKLY HOURS -->
+                <h6 class="mt-4 text-primary">Weekly Teaching Hours</h6>
+
+                <table class="table table-bordered" id="hoursTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Course</th>
+                            <th>Mon</th>
+                            <th>Tue</th>
+                            <th>Wed</th>
+                            <th>Thu</th>
+                            <th>Fri</th>
+                            @*<th>Sat</th>
+                            <th>Sun</th>*@
+                            <th>Total Hours</th>
+                            <th>Mode</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+
+                <!-- MODE & CONTACT -->
+                <div class="row g-3 mt-2">
+
+                    @*<div class="col-md-4">
+                            <div class="form-floating">
+                                @Html.DropDownListFor(
+                                    m => m.Mode,
+                                    new SelectList(new[] { "Online", "Recorded", "Both" }),
+                                    "Select Mode",
+                                    new { @class = "form-select" }
+                                )
+                                @Html.LabelFor(m => m.Mode)
+                            </div>
+                        </div>*@
+
+                    <div class="col-md-4">
+                        <div class="form-floating">
+                            @Html.TextBoxFor(m => m.MobileNumber, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Mobile Number",
+                                @readonly = "readonly"
+                            })
+                            <label>Mobile Number</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-floating">
+                            @Html.TextBoxFor(m => m.EmailID, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Email ID",
+                                @readonly = "readonly"
+                            })
+                            <label>Email ID</label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row mt-3">
+
+                    <div class="col-md-4 mb-2">
+                        <button type="button" class="btn btn-secondary w-100" id="btnGetOtp">
+                            Get OTP
+                        </button>
+                    </div>
+
+                    <div class="col-md-4 mb-2 d-none" id="otpSection">
+                        <div class="form-floating">
+                            @Html.TextBoxFor(m => m.EnteredOTP, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Enter OTP",
+                                id = "EnteredOTP"
+                            })
+                            <label>Enter OTP *</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-2 d-none" id="verifySection">
+                        <button type="button" class="btn btn-success w-100" id="btnVerifyOtp">
+                            Verify OTP
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success px-4">Save</button>
+                    <a href="@Url.Action("Index","U2U")" class="btn btn-secondary px-4 ms-2">Cancel</a>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+    function timePicker(name) {
+        let hours = `<select class="form-select hour">`;
+        for (let i = 0; i <= 2; i++)
+            hours += `<option value="${i}">${i.toString().padStart(2, '0')}</option>`;
+        hours += `</select>`;
+
+        let minutes = `
+        <select class="form-select minute">
+            <option value="0">00</option>
+            <option value="0.25">15</option>
+            <option value="0.5">30</option>
+            <option value="0.75">45</option>
+        </select>`;
+
+        return `
+        <div class="d-flex gap-1 align-items-center">
+            ${hours} : ${minutes}
+            <input type="hidden" class="time-value" name="${name}" value="0" />
+        </div>`;
+    }
+
+$(document).ready(function () {
+
+    $("#UniversityId").change(function () {
+
+        var universityId = $(this).val();
+        var schoolDropdown = $("#SchoolId");
+
+        schoolDropdown.empty();
+        schoolDropdown.append($('<option>', {
+            value: '',
+            text: 'Loading schools...'
+        }));
+        schoolDropdown.prop("disabled", true);
+
+        if (!universityId) {
+            schoolDropdown.html('<option value="">Select School</option>');
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("GetSchoolsByUniversity", "U2U")',
+            type: 'GET',
+            data: { universityId: universityId },
+            success: function (data) {
+
+                schoolDropdown.empty();
+                schoolDropdown.append('<option value="">Select School</option>');
+
+                $.each(data, function (i, item) {
+                    schoolDropdown.append($('<option>', {
+                        value: item.id,
+                        text: item.name
+                    }));
+                });
+
+                schoolDropdown.prop("disabled", false);
+            },
+            error: function () {
+                schoolDropdown.html('<option value="">Error loading schools</option>');
+            }
+        });
+    });
+
+    $(document).on("change", ".course-checkbox", function () {
+
+        var courseId = $(this).val();
+        var courseName = $(this).data("course-name");
+        var tableBody = $("#hoursTable tbody");
+
+        if (this.checked) {
+            var row = `
+<tr id="row_${courseId}">
+    <td>${courseName}
+        <input type="hidden" name="CourseWeeklyHours.Index" value="${courseId}" />
+        <input type="hidden" name="CourseWeeklyHours[${courseId}].CourseId" value="${courseId}" />
+    </td>
+
+    ${["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(d =>
+                `<td>${timePicker(`CourseWeeklyHours[${courseId}].${d}`)}</td>`
+            ).join("")}
+
+    <td class="fw-bold text-primary total-hours">0.00</td>
+
+    <td>
+        <select class="form-select" name="CourseWeeklyHours[${courseId}].Mode">
+            <option value="">Select</option>
+            <option value="Online">Online</option>
+            <option value="Recorded">Recorded</option>
+            <option value="Both">Both</option>
+        </select>
+    </td>
+</tr>`;
+
+            tableBody.append(row);
+        } else {
+            $("#row_" + courseId).remove();
+        }
+    });
+    $(document).on("change", ".hour, .minute", function () {
+        let row = $(this).closest("tr");
+        let total = 0;
+
+        row.find(".time-value").each(function () {
+            let container = $(this).closest("td");
+            let h = parseInt(container.find(".hour").val());
+            let m = parseFloat(container.find(".minute").val());
+            let value = h + m;
+
+            $(this).val(value.toFixed(2));
+            total += value;
+        });
+
+        row.find(".total-hours").text(total.toFixed(2));
+    });
+
+
+    $("form").on("submit", function () {
+        if ($(".course-checkbox:checked").length === 0) {
+            alert("Please select at least one course.");
+            return false;
+        }
+    });
+
+    $("form").on("submit", function () {
+        $("#SchoolId").prop("disabled", false);
+    });
+    $('.course-checkbox').change(function () {
+        let selected = $('.course-checkbox:checked')
+            .map(function () { return $(this).data('course-name'); })
+            .get()
+            .join(', ');
+
+        $('#courseDropdown').text(selected || 'Select Assigned Courses');
+    });
+
+});
+</script>
+<script>
+$("#btnGetOtp").click(function () {
+    let mobile = $("#MobileNumber").val();
+
+    if (!mobile) {
+        alert("Enter mobile number");
+        return;
+    }
+
+    $.post("@Url.Action("RequestOtp","U2U")",
+        { mobile: mobile },
+        function (res) {
+            if (res.success) {
+                $("#otpSection").removeClass("d-none");
+                $("#verifySection").removeClass("d-none");
+                alert("OTP sent successfully");
+            } else {
+                alert(res.message);
+            }
+        }
+    );
+});
+
+
+$("#btnVerifyOtp").click(function () {
+    let mobile = $("#MobileNumber").val();
+    let otp = $("#EnteredOTP").val();
+
+    if (!otp) {
+        alert("Enter OTP");
+        return;
+    }
+
+    $.post("@Url.Action("Verify","U2U")",
+        { mobile: mobile, otp: otp },
+        function (res) {
+            if (res.success) {
+                alert("OTP Verified Successfully");
+            } else {
+                alert("Invalid OTP");
+            }
+        }
+    );
+});
+</script>

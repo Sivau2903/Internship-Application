@@ -1,0 +1,593 @@
+﻿@{
+    var role = Session["UserRole"]?.ToString();
+    var controllerMap = new Dictionary<string, string> {
+        { "Admin", "Admin" },
+        { "Owner", "OwnerDashboard" },
+        { "TeamLead", "TeamLead" },
+        { "User", "UserDashboard" }
+    };
+
+    string dashboardController = controllerMap.ContainsKey(role ?? "") ? controllerMap[role] : "Login";
+    string dashboardAction = "Index";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title - Ticket Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 1050;
+        }
+
+        .navbar-brand img {
+            height: 45px;
+        }
+
+        .navbar-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #1e3a8a;
+        }
+
+        /* Navbar icons */
+        .navbar-icons .btn i,
+        .navbar-icons a i {
+            transition: color 0.2s ease-in-out;
+        }
+
+        /* Profile Icon */
+        #navProfileBtn i {
+            color: #10b981;
+        }
+        /* Green */
+        #navProfileBtn:hover i {
+            color: #34d399;
+        }
+
+        /* Change Password Icon */
+        .navbar-icons a i {
+            color: #f59e0b;
+        }
+        /* Yellow */
+        .navbar-icons a:hover i {
+            color: #fbbf24;
+        }
+
+        /* Logout Icon */
+        #navLogoutBtn i {
+            color: #ef4444;
+        }
+        /* Red */
+        #navLogoutBtn:hover i {
+            color: #f87171;
+        }
+
+        #sidebarToggle {
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ===== Sidebar ===== */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            z-index: 1000;
+        }
+
+        /* ===== Sidebar ===== */
+        .sidebar {
+            position: fixed;
+            top: 70px; /* start below navbar */
+            left: -270px; /* hidden by default on small screens */
+            width: 270px;
+            height: calc(100vh - 70px);
+            background: linear-gradient(180deg, #1e3a8a 0%, #2563eb 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: 10px;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+            z-index: 1002;
+            transition: left 0.3s ease;
+        }
+
+            /* When active (toggled open) */
+            .sidebar.active {
+                left: 0;
+            }
+
+        /* Overlay for small screens */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            z-index: 1001;
+        }
+
+        /* Sidebar always visible on large screens */
+        @@media (min-width: 992px) {
+            .sidebar {
+                left: 0;
+            }
+
+            .sidebar-overlay {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-left: 270px; /* content beside sidebar */
+            }
+        }
+
+        /* On smaller screens, sidebar slides and overlay shows */
+        @@media (max-width: 991px) {
+            .main-content {
+                margin-left: 0; /* full width when sidebar hidden */
+            }
+        }
+
+        @@media (max-width: 991px) {
+            .main-content {
+                margin-left: 0 !important;
+            }
+        }
+
+
+
+        /* Close button */
+        /*.sidebar-close {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+        }*/
+
+        .sidebar-profile {
+            text-align: center;
+            padding: 0px 22px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+            .sidebar-profile i {
+                font-size: 3rem;
+                color: #fff;
+                margin-bottom: 10px;
+            }
+
+            .sidebar-profile h6, .sidebar-profile small {
+                color: #fff;
+                margin: 0;
+            }
+
+        .sidebar-links {
+            flex-grow: 1;
+            padding-top: 10px;
+        }
+
+            .sidebar-links a {
+                color: #e2e8f0;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                padding: 12px 20px;
+                font-size: 15px;
+                transition: all 0.2s ease-in-out;
+            }
+
+                .sidebar-links a i {
+                    margin-right: 12px;
+                }
+
+                .sidebar-links a:hover,
+                .sidebar-links a.active {
+                    background: rgba(255,255,255,0.15);
+                    color: #fff;
+                    border-left: 4px solid #facc15;
+                }
+
+        .sidebar-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+            .sidebar-bottom a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #f8fafc;
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+                .sidebar-bottom a:hover {
+                    color: #facc15;
+                }
+
+        .sidebar .dropdown-toggle {
+            display: block;
+            padding: 10px 15px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+            .sidebar .dropdown-toggle:hover {
+                background-color: #2c3e50;
+            }
+
+        .sidebar .dropdown-menu {
+            background-color: #1f2d3a;
+            border: none;
+            padding: 0;
+        }
+
+        .sidebar .dropdown-item {
+            color: #ddd;
+            padding: 8px 25px;
+        }
+
+            .sidebar .dropdown-item:hover,
+            .sidebar .dropdown-item.active {
+                background-color: #34495e;
+                color: #fff;
+            }
+
+        /* ===== Main Content ===== */
+        .main-content {
+            margin-top: 70px;
+            margin-left: 250px; /* offset for sidebar width */
+            padding: 30px;
+            min-height: calc(100vh - 70px);
+            background-color: #f5f7fa;
+            transition: margin-left 0.3s ease;
+        }
+        /* ===== Fixed Footer ===== */
+        /*.footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 35px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+            color: #f1f5f9;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1050;
+        }*/
+
+        /* Prevent content overlap */
+        /*.main-content {
+            padding-bottom: 10px !important;
+        }*/
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="@Url.Action(dashboardAction, dashboardController)" class="navbar-brand">
+            <img src="https://www.icfaiuniversity.in/assets/img/ICFAI-Group-Logo.svg" alt="ICFAI Logo" />
+        </a>
+
+        <span class="navbar-title">Ticket Management System</span>
+
+        <!-- Navbar icons on right -->
+        <div class="navbar-icons d-flex align-items-center gap-3 ms-auto">
+            <!-- Profile -->
+            <button class="btn btn-link p-0" id="navProfileBtn" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Profile Details">
+                <i class="fas fa-user-circle fa-lg"></i>
+            </button>
+            <!-- Change Password -->
+            <!--<a href="Url.Action("ChangePassword","Login")" class="btn btn-link p-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Change Password">
+                <i class="fas fa-key fa-lg"></i>
+            </a>-->
+            <!-- Logout -->
+            <button class="btn btn-link p-0" id="navLogoutBtn" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Logout">
+                <i class="fas fa-sign-out-alt fa-lg"></i>
+            </button>
+
+            <!-- Hamburger -->
+            <button id="sidebarToggle" class="btn btn-link p-0 ms-2 d-lg-none" title="Menu">
+                <i class="fas fa-bars fa-lg"></i>
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="sidebar-profile">
+            <i class="fas fa-user-circle"></i>
+            <h6>@Session["UserName"]</h6>
+            <small>@role</small>
+        </div>
+
+        @{
+            string currentController = ViewContext.RouteData.Values["controller"].ToString();
+            string currentAction = ViewContext.RouteData.Values["action"].ToString();
+        }
+
+    <div class="sidebar-links">
+        @* Role-based links *@
+        @if (role == "User")
+        {
+            <a href="@Url.Action("Index","UserDashboard")" class="@(currentController=="UserDashboard" && currentAction=="Index" ? "active" : "")"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="@Url.Action("RaiseToken","UserDashboard")" class="@(currentController=="UserDashboard" && currentAction=="RaiseToken" ? "active" : "")"><i class="fas fa-ticket-alt"></i> Raise Ticket</a>
+            <a href="@Url.Action("MyTickets","UserDashboard")" class="@(currentController=="UserDashboard" && currentAction=="MyTickets" ? "active" : "")"><i class="fas fa-list"></i> My Tickets</a>
+            <a href="@Url.Action("Feedback","UserDashboard")" class="@(currentController=="UserDashboard" && currentAction=="Feedback" ? "active" : "")"><i class="fas fa-comment-dots"></i> Feedback</a>
+        }
+        else if (role == "Owner")
+        {
+            <a href="@Url.Action("Index","OwnerDashboard")" class="@(currentController=="OwnerDashboard" && currentAction=="Index" ? "active" : "")"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="@Url.Action("ViewTickets","OwnerDashboard")" class="@(currentController=="OwnerDashboard" && currentAction=="ViewTickets" ? "active" : "")"><i class="fas fa-clipboard-list"></i> View Tickets</a>
+            <a href="@Url.Action("Feedbacks","OwnerDashboard")" class="@(currentController=="OwnerDashboard" && currentAction=="Feedbacks" ? "active" : "")"><i class="fas fa-comment-dots"></i> Feedback</a>
+        }
+        else if (role == "TeamLead")
+        {
+            <a href="@Url.Action("Index","TeamLead")" class="@(currentController=="TeamLead" && currentAction=="Index" ? "active" : "")"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="@Url.Action("Tickets","TeamLead")" class="@(currentController=="TeamLead" && currentAction=="Tickets" ? "active" : "")"><i class="fas fa-tasks"></i> Project Tickets</a>
+            <a href="@Url.Action("Feedbacks","TeamLead")" class="@(currentController=="TeamLead" && currentAction=="Feedbacks" ? "active" : "")"><i class="fas fa-chart-line"></i> Feedbacks</a>
+            <a href="@Url.Action("Reports","TeamLead")" class="@(currentController=="TeamLead" && currentAction=="Reports" ? "active" : "")"><i class="fas fa-chart-line"></i> Reports</a>
+
+        }
+        else if (role == "Admin")
+        {
+            <a href="@Url.Action("Index","Admin")"
+               class="@(currentController=="Admin" && currentAction=="Index" ? "active" : "")">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+
+            <div class="dropdown">
+                <a class="dropdown-toggle @(currentController=="Admin" &&
+        (currentAction=="Applications" || currentAction=="AddApplication" || currentAction=="ManageApplicationOwners") ? "active" : "")"
+                   href="#"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+                    <i class="fas fa-tasks"></i> Module
+                </a>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a class="dropdown-item @(currentAction=="AddApplication" ? "active" : "")"
+                           href="@Url.Action("AddApplication","Admin")">
+                            <i class="fas fa-plus-circle me-2"></i> Add Module
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item @(currentAction=="Applications" ? "active" : "")"
+                           href="@Url.Action("Applications","Admin")">
+                            <i class="fas fa-list me-2"></i> View Module
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item @(currentAction=="ManageApplicationOwners" ? "active" : "")"
+                           href="@Url.Action("ManageApplicationOwners","Admin")">
+                            <i class="fas fa-link me-2"></i> Assign Module
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <a href="@Url.Action("ManageTickets","Admin")"
+               class="@(currentController=="Admin" && currentAction=="ManageTickets" ? "active" : "")">
+                <i class="fas fa-clipboard-list"></i> Raised Tickets
+            </a>
+        }
+    </div>
+
+        <div class="sidebar-bottom">
+            @*<a href="javascript:void(0);" id="ProfileBtn"><i class="fa fa-user"></i> Profile Details</a>*@
+            @*<a href="@Url.Action("ChangePassword","Login")"><i class="fas fa-key"></i> Change Password</a>*@
+            <a href="javascript:void(0);" id="logoutBtn" class="btn btn-danger logout-btn text-center d-block"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
+        </div>
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer text-center mt-auto mb-2">
+            <small class="text-light opacity-75">
+                © @DateTime.Now.Year Resolve Desk
+            </small>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        @RenderBody()
+    </div>
+    <!-- Modals (Logout, Generic Confirm, Profile) -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-3">
+                <div class="modal-body">
+                    <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                    <h5 class="mb-3">Are you sure you want to logout?</h5>
+                    <p class="text-muted">You will be redirected to the login page.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="confirmLogout" class="btn btn-danger">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="genericConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm" style="margin-top: 50px;">
+            <!-- Adjust top margin -->
+            <div class="modal-content text-center p-2">
+                <div class="modal-body p-2">
+                    <i class="bi bi-question-circle-fill text-primary fs-2 mb-2"></i>
+                    <h6 id="confirmModalMessage" class="mb-2">Are you sure?</h6>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-sm btn-success" id="confirmModalBtn">Yes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="myProfileModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" id="myProfileModalContent"></div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(function () {
+            var $sidebar = $('#sidebar');
+            var $overlay = $('#sidebarOverlay');
+
+            function openSidebar() { $sidebar.addClass('active'); $overlay.show(); }
+            function closeSidebar() { $sidebar.removeClass('active'); $overlay.hide(); }
+
+            $('#sidebarToggle').click(openSidebar);
+            $('#sidebarClose').click(closeSidebar);
+            $overlay.click(closeSidebar);
+
+            // Navbar buttons
+            $('#navProfileBtn').click(function () { $('#ProfileBtn').trigger('click'); });
+            $('#navLogoutBtn').click(function () { $('#logoutBtn').trigger('click'); });
+
+@*// Unified Profile modal handler for both navbar and sidebar buttons
+$(document).on('click', '#navProfileBtn, #ProfileBtn', function () {
+    var role = '@Session["UserRole"]';
+    var url = '';
+    switch (role) {
+        case 'User': url = '@Url.Action("MyProfile","UserDashboard")'; break;
+        case 'Owner': url = '@Url.Action("MyProfile","OwnerDashboard")'; break;
+        case 'TeamLead': url = '@Url.Action("MyProfile", "TeamLead")'; break;
+        case 'Admin': url = '@Url.Action("MyProfile","Admin")'; break;
+        default: url = '@Url.Action("Login","Login")'; break;
+    }
+
+    $.get(url, function (data) {
+        $('#myProfileModalContent').html(data);
+        $('#myProfileModal').modal('show');
+    });
+});*@
+
+
+
+            // Logout
+            $('#logoutBtn').click(function () { $('#logoutModal').modal('show'); });
+            $('#confirmLogout').click(function () {
+                $.post('/Login/Logout', function () { window.location.href='/Login/Login'; });
+            });
+        });
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+        // Generic confirm modal with validation
+        var modal = $("#genericConfirmModal");
+        var confirmBtn = $("#confirmModalBtn");
+
+        $(".confirm-action-btn").click(function () {
+            var message = $(this).data("message");
+            var formSelector = $(this).data("form");
+            var href = $(this).data("href");
+
+            $("#confirmModalMessage").text(message);
+            confirmBtn.off("click");
+
+            if (formSelector) {
+                confirmBtn.click(function () {
+                    var form = $(formSelector);
+                    var isValid = true;
+
+                    form.find("input[required], textarea[required], select[required]").each(function () {
+                        if (!$(this).val() || $(this).val().trim() === "") {
+                            isValid = false;
+                            $(this).focus();
+                            modal.modal("hide");
+                            alert("Please fill all required fields before submitting.");
+                            return false;
+                        }
+                    });
+
+                    if (isValid) {
+                        form.submit();
+                        modal.modal("hide");
+                    }
+                });
+            } else if (href) {
+                confirmBtn.click(function () {
+                    window.location.href = href;
+                });
+            }
+
+            modal.modal("show");
+        });
+    </script>
+
+
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+    <!-- jQuery (must load before DataTables JS) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    @*<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>*@
+
+
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

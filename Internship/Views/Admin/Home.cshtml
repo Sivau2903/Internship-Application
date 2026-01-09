@@ -1,0 +1,66 @@
+﻿@model Internship.Models.AdminDashboardViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Ensure this points to the layout file
+    ViewBag.Title = "Welcome Home";
+}
+<style>
+    @@media (min-width: 1200px) {
+        .display-3 {
+            font-size: 2rem;
+        }
+    }
+</style>
+<div class="jumbotron bg-white p-5 rounded shadow-sm mb-4">
+    <h1 class="display-3 text-primary">Welcome Back, @Model.AdminName!</h1>
+    <p class="lead">This is your central hub for managing all internship applications. Use the navigation bar above to quickly access different sections.</p>
+    <hr class="my-4">
+    <a class="btn btn-primary btn-lg" href="@Url.Action("Index", "Admin")" role="button">
+        <i class="bi bi-list-check me-2"></i> Review Applications Now
+    </a>
+</div>
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("Index", "Admin")" class="text-decoration-none">
+            <div class="card text-white bg-info shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-people-fill me-2"></i> Total Applications</h5>
+                    <p class="card-text display-3">@Model.TotalApplications</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("Index", "Admin" , new {status = "Selected"})" class="text-decoration-none">
+            <div class="card text-white bg-success shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-check2-circle me-2"></i> Selected Students</h5>
+                    <p class="card-text display-3">@Model.SelectedCount</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+
+    <div class="col-md-4 mb-4">
+        <a href="@Url.Action("Index", "Admin",new {status = "Submitted"})" class="text-decoration-none">
+            <div class="card text-white bg-info shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-people-fill me-2"></i> Todays Applications Count</h5>
+                    <p class="card-text display-3">@Model.todaycount</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    @*<div class="col-md-4 mb-4">
+            <div class="card text-dark bg-warning shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-lightbulb me-2"></i> Active Domains</h5>
+                    <p class="card-text display-3">@Model.DomainCount</p>
+                </div>
+            </div>
+        </div>*@
+</div>

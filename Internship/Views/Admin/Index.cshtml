@@ -1,0 +1,292 @@
+﻿@model Internship.Models.ApplicationListViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Submitted Applications";
+    // Define CSS classes for easier maintenance and consistency
+    var tableClass = "table table-hover table-striped table-responsive-md shadow-lg";
+    var buttonSuccessClass = "btn btn-success btn-sm text-white"; // Emphasizing success color
+    var buttonDisabledClass = "btn btn-outline-secondary btn-sm";
+    var badgeSelectedClass = "badge bg-success py-2 px-3 fw-bold";
+    var badgePendingClass = "badge bg-warning text-dark py-2 px-3 fw-bold";
+
+}
+
+<div class="container-fluid py-4">
+    <h2 class="display-6 mb-4 text-primary fw-bolder">
+        <i class="bi bi-person-workspace me-2"></i>  Applications  Received
+    </h2>
+    @*<p class="text-muted">Review and manage the submitted applications below.</p>
+        <hr class="text-secondary" />*@
+
+    <div class="card shadow-lg mb-4 bg-light border-primary border-3">
+        <div class="card-body">
+            <h5 class="card-title text-primary"><i class="bi bi-funnel-fill me-2"></i> Filter Applications by ONE/ALL </h5>
+            @using (Html.BeginForm("Index", "Admin", FormMethod.Get, new { @class = "row g-3 align-items-end", role = "form" }))
+            {
+                <div class="col-md-auto">
+                    <label for="Status" class="form-label text-dark fw-bold">Status</label>
+
+                    @Html.DropDownList("Status",
+                        new List<SelectListItem>
+                        {
+                            new SelectListItem { Text = "Submitted", Value = "Submitted", Selected = true },
+                            new SelectListItem { Text = "Selected", Value = "Selected" },
+                            new SelectListItem { Text = "Rejected", Value = "Rejected" },
+                            new SelectListItem { Text = "Hold", Value = "Hold" }
+                        },
+                        new { @class = "form-select border-info", id = "Status" })
+                </div>
+
+
+                <div class="col-md-auto">
+                    <label for="filterYear" class="form-label text-dark fw-bold">Year</label>
+                    @Html.DropDownList("filterYear",
+                        new SelectList(Model.AvailableYears.Select(y => new { Value = y, Text = y }).ToList(), "Value", "Text", Model.FilterYear),
+                        "-- All Years --",
+                        new { @class = "form-select border-info", id = "filterYear" })
+                </div>
+
+                <div class="col-md-auto">
+                    <label for="filterDomain" class="form-label text-dark fw-bold">Domain</label>
+                    @Html.DropDownList("filterDomain",
+                        new SelectList(Model.AvailableDomains.Select(d => new { Value = d, Text = d }).ToList(), "Value", "Text", Model.FilterDomain),
+                        "-- All Domains --",
+                        new { @class = "form-select border-info", id = "filterDomain" })
+                </div>
+
+                <div class="col-md-auto d-flex align-items-end pt-3 pt-md-0">
+                    <button type="submit" class="btn btn-dark me-2 shadow-sm">
+                        <i class="bi bi-search"></i> Apply Filter
+                    </button>
+                    <a href="@Url.Action("Index", "Admin")" class="btn btn-outline-danger shadow-sm">
+                        <i class="bi bi-arrow-clockwise"></i> Reset
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show fw-bold" role="alert" style="width:40px">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show fw-bold" role="alert">
+            <i class="bi bi-exclamation-octagon-fill me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["InfoMessage"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show fw-bold" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i> @TempData["InfoMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="@tableClass">
+            <caption class="text-start text-info fw-bold">
+                <i class="bi bi-tag-fill me-1"></i> Total Applications: @Model.Applications.Count()
+            </caption>
+
+            <thead class="table-dark">
+                <tr>
+                    <th class="text-light">Application Number</th>
+                    <th class="text-light">University</th>
+                    <th class="text-light">Enrollment Number</th>
+                    <th class="text-light">Applicant Name</th>
+                    <th class="text-light">Email ID</th>
+                    <th class="text-light">Mobile Number</th>
+                    <th class="text-light">Program</th>
+
+                    <th class="text-center text-light">CGPA</th>
+                    <th class="text-center text-light">Resume</th>
+                    <th class="text-center text-light">Selection Status</th>
+                    <th class="text-center text-light">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (!Model.Applications.Any())
+                {
+                    <tr class="table-warning">
+                        <td colspan="12" class="text-center py-4 text-danger fw-bold">
+                            <i class="bi bi-slash-circle me-2"></i> No applications found matching the current criteria.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var app in Model.Applications)
+                    {
+                        <tr class="@((app.IsSelected ?? false) ? "table-success bg-opacity-10" : "")">
+
+
+                            <td><strong class="text-primary">@app.ApplicationNumber</strong></td>
+                            <td>@app.CollegeName</td>
+                            <td>@app.EnrollementNumber</td>
+                            <td>@app.FirstName</td>
+                            <td>
+                                <a href="mailto:@app.Email" class="text-decoration-none text-secondary">
+                                    @app.Email
+                                </a>
+                            </td>
+                            <td>@app.MobileNumber</td>
+                            <td>@app.Program</td>
+
+
+                            <td class="text-center fw-bold text-info">
+                                @(app.CGPA.HasValue ? app.CGPA.Value.ToString("0.00") : "—")
+                            </td>
+
+                            <td class="text-center">
+                                @if (!string.IsNullOrEmpty(app.ResumeFileName))
+                                {
+                                    <button class="btn btn-sm btn-outline-primary"
+                                            onclick="openResume('@Url.Content("~/Uploads/CVs/" + app.ResumeFileName)')">
+                                        View Resume
+                                    </button>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No Resume</span>
+                                }
+                            </td>
+
+
+
+                            <td class="fw-semibold">
+                                @if (app.Status == "Success")
+                                {
+                                    <span class="text-success">Success</span>
+                                }
+                                else if (app.Status == "Rejected")
+                                {
+                                    <span class="text-danger">Rejected</span>
+                                }
+                                else if (app.Status == "Hold")
+                                {
+                                    <span style="color:#6f42c1;">Hold</span>
+                                }
+                                else
+                                {
+                                    <span>@app.Status</span>
+                                }
+                            </td>
+
+
+                            <td class="text-center">
+
+                                @if (app.Status == "Submitted" || app.Status == "Hold")
+                                {
+                                    using (Html.BeginForm("UpdateStatus", "Admin", FormMethod.Post, new { @class = "status-form d-inline" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        @Html.Hidden("id", app.Id)
+                                        @Html.Hidden("filterYear", Model.FilterYear)
+                                        @Html.Hidden("filterDomain", Model.FilterDomain)
+
+                                <select name="status" class="form-select form-select-sm d-inline w-auto me-2">
+                                    <option value="">-- Select Action --</option>
+                                    <option value="Selected">Selected</option>
+                                    <option value="Rejected">Rejected</option>
+                                    <option value="Hold">Hold</option>
+                                </select>
+
+
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            Update
+                                        </button>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+
+                            </td>
+
+
+
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+
+<div class="modal fade" id="resumeModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Resume Preview</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body p-0" style="height:80vh;">
+                <iframe id="resumeFrame"
+                        src=""
+                        style="width:100%; height:100%; border:none;"></iframe>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        (function () {
+            // Confirmation before marking selected
+            document.addEventListener('click', function (e) {
+                var el = e.target.closest('.btn-select');
+                if (el && el.matches('.btn-select')) {
+                    e.preventDefault();
+                    var name = el.getAttribute('data-name') || 'the student';
+                    var email = el.getAttribute('data-email') || '';
+                    var message = 'ATTENTION: You are about to mark ' + name + (email ? ' (' + email + ')' : '') + ' as SELECTED. \n\nAre you sure you want to proceed? This action cannot be easily undone.';
+                    if (confirm(message)) {
+                        var form = el.closest('form');
+                        if (form) form.submit();
+                    }
+                } 
+            }, false);
+
+            document.querySelectorAll('.status-form').forEach(function (form) {
+
+                form.addEventListener('submit', function (e) {
+
+                    var status = form.querySelector('select[name="status"]').value;
+
+                    if (!status) {
+                        alert("Please select a status before updating.");
+                        e.preventDefault();
+                        return;
+                    }
+
+                    var confirmMsg = "Are you sure you want to update the application status to: " + status + " ?";
+
+                    if (!confirm(confirmMsg)) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        })();
+
+        function openResume(url) {
+            document.getElementById('resumeFrame').src = url;
+            var modal = new bootstrap.Modal(document.getElementById('resumeModal'));
+            modal.show();
+        }
+
+    </script>
+}

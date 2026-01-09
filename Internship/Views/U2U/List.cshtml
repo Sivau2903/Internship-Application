@@ -1,0 +1,165 @@
+﻿@model List<Internship.Models.U2URequestListVM>
+
+@{
+    ViewBag.Title = "My U2U Requests";
+    Layout = "~/Views/Shared/_U2ULayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">My U2U Virtual Teaching Requests</h5>
+        </div>
+
+        <div class="card-body">
+
+            <!-- SUCCESS MESSAGE -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>Success!</strong> @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- STATUS FILTER -->
+            <div class="row mb-3" style="width:50%;">
+                <div class="col-md-4">
+                    <label class="fw-bold mb-1">Filter by Status</label>
+                    <select class="form-select"
+                            onchange="location.href='@Url.Action("List","U2U")?status=' + this.value;">
+                        <option value="All" @(ViewBag.SelectedStatus == "All" ? "selected" : "")>All</option>
+                        <option value="Draft" @(ViewBag.SelectedStatus == "Draft" ? "selected" : "")>Draft</option>
+                        <option value="InProgress" @(ViewBag.SelectedStatus == "Submitted" ? "selected" : "")>InProgress</option>
+                        <option value="Approved" @(ViewBag.SelectedStatus == "Approved" ? "selected" : "")>Approved</option>
+                        <option value="Rejected" @(ViewBag.SelectedStatus == "Rejected" ? "selected" : "")>Rejected</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- REQUESTS TABLE -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>University</th>
+                            <th>School</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th style="width:120px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model == null || !Model.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">
+                                    No U2U requests found.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            int i = 1;
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@i</td>
+                                    <td>@item.UniversityName</td>
+                                    <td>@item.SchoolName</td>
+                                    <td>
+                                        <span class="badge
+                                            @(item.Status == "Approved" ? "bg-success" :
+                                              item.Status == "Rejected" ? "bg-danger" :
+                                              item.Status == "InProgess" ? "bg-warning text-dark" :
+                                              "bg-secondary")">
+                                            @item.Status
+                                        </span>
+                                    </td>
+                                    <td>@item.CreatedDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>
+                                        <div  class="mt-3">
+
+                                            <button class="btn btn-sm btn-outline-primary view-courses-btn"
+                                                    data-id="@item.U2UHeaderID">
+                                                View
+                                            </button>
+
+                                        </div>
+                                        @*@if (item.Status == "Draft")
+                                            {
+                                                <a class="btn btn-sm btn-outline-warning ms-1"
+                                                   href="@Url.Action("Edit", "U2U", new { id = item.U2UHeaderID })">
+                                                    Edit
+                                                </a>
+                                            }*@
+                                    </td>
+                                </tr>
+                                i++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Courses Modal -->
+    <div class="modal fade" id="coursesModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Assigned Courses & Weekly Hours</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body" id="coursesModalBody">
+                    <div class="text-center py-4">Loading...</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<!-- AUTO HIDE SUCCESS MESSAGE -->
+<script>
+    setTimeout(function () {
+        var alert = document.querySelector('.alert-success');
+        if (alert) {
+            alert.classList.remove('show');
+            alert.classList.add('fade');
+        }
+    }, 4000);
+</script>
+<script>
+   $(document).on("click", ".view-courses-btn", function () {
+
+    var headerId = $(this).data("id");
+
+    $("#coursesModalBody").html("<div class='text-center py-4'>Loading...</div>");
+
+    var modal = new bootstrap.Modal(document.getElementById('coursesModal'));
+    modal.show();
+
+    $.get('@Url.Action("ViewCourses", "U2U")', { id: headerId })
+        .done(function (html) {
+            $("#coursesModalBody").html(html);
+        })
+        .fail(function () {
+            $("#coursesModalBody").html(
+                "<div class='alert alert-danger'>Failed to load course details.</div>"
+            );
+        });
+});
+
+</script>
+

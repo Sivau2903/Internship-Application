@@ -1,0 +1,2424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ICFAISMSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="U2UVirtualTeaching">
+          <Key>
+            <PropertyRef Name="U2UTeachingID" />
+          </Key>
+          <Property Name="U2UTeachingID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="SchoolID" Type="int" Nullable="false" />
+          <Property Name="MobileNumber" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="EmailID" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="IsSubmitted" Type="bit" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="U2UVirtualTeachingCourse">
+          <Key>
+            <PropertyRef Name="U2UCourseID" />
+          </Key>
+          <Property Name="U2UCourseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="U2UHeaderID" Type="int" Nullable="false" />
+          <Property Name="CourseID" Type="int" Nullable="false" />
+          <Property Name="Monday" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Tuesday" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Wednesday" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Thursday" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Friday" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Saturday" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Sunday" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Mode" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="TotalWeeklyHours" Type="decimal" Precision="11" Scale="2" StoreGeneratedPattern="Computed" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tblBranch">
+          <Key>
+            <PropertyRef Name="BranchID" />
+          </Key>
+          <Property Name="BranchID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BranchName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="BranchShortName" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ProgramID" Type="int" Nullable="false" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="CreatedIPAddress" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedIPAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="SchoolID" Type="int" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" />
+        </EntityType>
+        <EntityType Name="tblCategories">
+          <Key>
+            <PropertyRef Name="CategoryID" />
+          </Key>
+          <Property Name="CategoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tblCourse">
+          <Key>
+            <PropertyRef Name="CourseID" />
+          </Key>
+          <Property Name="CourseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CourseCode" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="CourseName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="ShortName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ProgramMasterID" Type="int" Nullable="false" />
+          <Property Name="Sessions" Type="int" />
+          <Property Name="PeriodsPerWeek" Type="int" />
+          <Property Name="Credits" Type="int" Nullable="false" />
+          <Property Name="Evaluation" Type="nvarchar" MaxLength="200" />
+          <Property Name="Offerings" Type="nvarchar" MaxLength="100" />
+          <Property Name="AllowFeedback" Type="bit" />
+          <Property Name="AuditCourse" Type="bit" />
+          <Property Name="DisciplineBased" Type="bit" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CoordinatorUserID" Type="int" />
+          <Property Name="Prerequisites" Type="nvarchar(max)" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedIPAddress" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" />
+          <Property Name="SchoolID" Type="int" Nullable="false" />
+          <Property Name="L" Type="int" />
+          <Property Name="P" Type="int" />
+          <Property Name="T" Type="int" />
+          <Property Name="U" Type="int" />
+          <Property Name="CourseType" Type="int" />
+        </EntityType>
+        <EntityType Name="tblEmployee">
+          <Key>
+            <PropertyRef Name="EmployeeID" />
+          </Key>
+          <Property Name="EmployeeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="EmployeeCode" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Title" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="JoiningDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="ExitDate" Type="datetime2" Precision="7" />
+          <Property Name="Salary" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DateOfBirth" Type="datetime2" Precision="7" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" />
+          <Property Name="Address" Type="nvarchar" MaxLength="500" />
+          <Property Name="City" Type="nvarchar" MaxLength="100" />
+          <Property Name="State" Type="nvarchar" MaxLength="100" />
+          <Property Name="Country" Type="nvarchar" MaxLength="100" />
+          <Property Name="PostalCode" Type="varchar" MaxLength="20" />
+          <Property Name="EmergencyContactName" Type="nvarchar" MaxLength="100" />
+          <Property Name="EmergencyContactPhone" Type="varchar" MaxLength="20" />
+          <Property Name="Qualifications" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Experience" Type="nvarchar" MaxLength="1000" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedIPAddress" Type="varchar" MaxLength="45" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" />
+          <Property Name="PhotoPath" Type="nvarchar" MaxLength="450" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
+          <Property Name="MobileNumber" Type="varchar" MaxLength="15" />
+          <Property Name="EmployeeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DesignationID" Type="int" />
+          <Property Name="IsTeachingStaff" Type="bit" Nullable="false" />
+          <Property Name="FacultyType" Type="nvarchar" MaxLength="20" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" />
+        </EntityType>
+        <EntityType Name="tblFacultyCourseAssignment">
+          <Key>
+            <PropertyRef Name="AssignmentID" />
+          </Key>
+          <Property Name="AssignmentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="FacultyID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="CourseID" Type="int" Nullable="false" />
+          <Property Name="SectionID" Type="int" />
+          <Property Name="AcademicYear" Type="int" Nullable="false" />
+          <Property Name="SchoolID" Type="int" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedIPAddress" Type="nvarchar" MaxLength="45" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="nvarchar" MaxLength="45" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tblProgramLevel">
+          <Key>
+            <PropertyRef Name="ProgramLevelID" />
+          </Key>
+          <Property Name="ProgramLevelID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LevelName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ShortName" Type="nvarchar" MaxLength="20" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedIPAddress" Type="varchar" MaxLength="45" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="tblProgramMaster">
+          <Key>
+            <PropertyRef Name="ProgramMasterID" />
+          </Key>
+          <Property Name="ProgramMasterID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProgramLevelID" Type="int" Nullable="false" />
+          <Property Name="ProgramName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="ShortName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DurationYears" Type="int" />
+          <Property Name="DurationSemesters" Type="int" Nullable="false" />
+          <Property Name="TotalCredits" Type="int" Nullable="false" />
+          <Property Name="MinCreditsPerSemester" Type="int" />
+          <Property Name="MaxCreditsPerSemester" Type="int" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="HasSpecializations" Type="bit" Nullable="false" />
+          <Property Name="CoordinatorUserID" Type="int" />
+          <Property Name="ProgramEmail" Type="varchar" MaxLength="200" />
+          <Property Name="EligibilityCriteria" Type="nvarchar(max)" />
+          <Property Name="ApprovalStatus" Type="varchar" MaxLength="50" />
+          <Property Name="ApprovedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ApprovedDate" Type="datetime2" Precision="7" />
+          <Property Name="EstablishedDate" Type="datetime2" Precision="7" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedIPAddress" Type="varchar" MaxLength="45" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" />
+          <Property Name="SchoolID" Type="int" Nullable="false" />
+          <Property Name="HasBranch" Type="bit" Nullable="false" />
+          <Property Name="HasStream" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tblSchools">
+          <Key>
+            <PropertyRef Name="SchoolID" />
+          </Key>
+          <Property Name="SchoolID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SchoolName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="ShortName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="HODUserID" Type="nvarchar" MaxLength="450" />
+          <Property Name="DepartmentEmail" Type="varchar" MaxLength="200" />
+          <Property Name="DepartmentPhone" Type="varchar" MaxLength="50" />
+          <Property Name="OfficeLocation" Type="nvarchar" MaxLength="500" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedIPAddress" Type="varchar" MaxLength="45" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" />
+          <Property Name="Grading" Type="smallint" />
+        </EntityType>
+        <EntityType Name="tblSpecialization">
+          <Key>
+            <PropertyRef Name="SpecializationID" />
+          </Key>
+          <Property Name="SpecializationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SpecializationName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SpecializationShortName" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="StreamID" Type="int" />
+          <Property Name="BranchID" Type="int" />
+          <Property Name="ProgramID" Type="int" Nullable="false" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="CreatedIPAddress" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedIPAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="SchoolID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tblStates">
+          <Key>
+            <PropertyRef Name="StateID" />
+          </Key>
+          <Property Name="StateID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StateName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tblUniversity">
+          <Key>
+            <PropertyRef Name="UniversityID" />
+          </Key>
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="UniversityName" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="ShortName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Address" Type="nvarchar" MaxLength="1000" />
+          <Property Name="City" Type="nvarchar" MaxLength="100" />
+          <Property Name="State" Type="nvarchar" MaxLength="100" />
+          <Property Name="Country" Type="nvarchar" MaxLength="100" />
+          <Property Name="PostalCode" Type="varchar" MaxLength="20" />
+          <Property Name="ContactEmail" Type="varchar" MaxLength="200" />
+          <Property Name="ContactPhone" Type="varchar" MaxLength="50" />
+          <Property Name="AlternatePhone" Type="varchar" MaxLength="50" />
+          <Property Name="Website" Type="varchar" MaxLength="300" />
+          <Property Name="Logo" Type="varchar" MaxLength="500" />
+          <Property Name="Favicon" Type="varchar" MaxLength="500" />
+          <Property Name="UniversityTypeID" Type="int" />
+          <Property Name="EstablishedYear" Type="int" />
+          <Property Name="Affiliation" Type="nvarchar" MaxLength="300" />
+          <Property Name="AccreditationInfo" Type="nvarchar(max)" />
+          <Property Name="CustomConfiguration" Type="nvarchar(max)" />
+          <Property Name="MenuTemplateID" Type="int" />
+          <Property Name="RoleTemplateID" Type="int" />
+          <Property Name="ThemeConfiguration" Type="nvarchar(max)" />
+          <Property Name="TimeZone" Type="varchar" MaxLength="100" />
+          <Property Name="Language" Type="varchar" MaxLength="20" />
+          <Property Name="Currency" Type="varchar" MaxLength="20" />
+          <Property Name="AcademicCalendar" Type="nvarchar(max)" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="IsVerified" Type="bit" Nullable="false" />
+          <Property Name="VerificationDate" Type="datetime2" Precision="7" />
+          <Property Name="VerifiedBy" Type="varchar" MaxLength="100" />
+          <Property Name="LicenseType" Type="varchar" MaxLength="100" />
+          <Property Name="LicenseExpiryDate" Type="datetime2" Precision="7" />
+          <Property Name="MaxStudents" Type="int" />
+          <Property Name="MaxFaculty" Type="int" />
+          <Property Name="MaxStaff" Type="int" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedIPAddress" Type="varchar" MaxLength="45" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="tblUsers">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="256" />
+          <Property Name="Username" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="PasswordSalt" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="SecurityStamp" Type="nvarchar" MaxLength="200" />
+          <Property Name="RequirePasswordReset" Type="bit" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="bit" Nullable="false" />
+          <Property Name="LastPasswordChangedDate" Type="datetime2" Precision="7" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="IsLocked" Type="bit" Nullable="false" />
+          <Property Name="LockoutEndDate" Type="datetime2" Precision="7" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="CreatedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="PasswordHistory" Type="nvarchar(max)" />
+          <Property Name="FailedLoginAttempts" Type="int" />
+          <Property Name="LastLoginDate" Type="datetime2" Precision="7" />
+          <Property Name="PasswordExpiryDate" Type="datetime2" Precision="7" />
+          <Property Name="MustChangePassword" Type="bit" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+          <Property Name="EmployeeorStudentID" Type="nvarchar" MaxLength="50" />
+          <Property Name="MobileNumber" Type="nvarchar" MaxLength="15" />
+          <Property Name="IsEmailSent" Type="bit" Nullable="false" />
+          <Property Name="EmailSentDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tblUserSchools">
+          <Key>
+            <PropertyRef Name="UserSchoolID" />
+          </Key>
+          <Property Name="UserSchoolID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="SchoolID" Type="int" Nullable="false" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="CreatedIPAddress" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedDate" Type="datetime" />
+          <Property Name="ModifiedIPAddress" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tblUserUniversities">
+          <Key>
+            <PropertyRef Name="UserUniversityID" />
+          </Key>
+          <Property Name="UserUniversityID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="UniversityID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="RoleHierarchyLevel" Type="int" />
+          <Property Name="IsPrimary" Type="bit" Nullable="false" />
+          <Property Name="CanManageUsers" Type="bit" Nullable="false" />
+          <Property Name="SystemWideAccess" Type="bit" Nullable="false" />
+          <Property Name="JoiningDate" Type="datetime2" Precision="7" />
+          <Property Name="ExitDate" Type="datetime2" Precision="7" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="ApprovalStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Course_ProgramMaster">
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblProgramMaster">
+              <PropertyRef Name="ProgramMasterID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="ProgramMasterID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Course_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Department_HOD">
+          <End Role="tblUsers" Type="Self.tblUsers" Multiplicity="0..1" />
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUsers">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblSchools">
+              <PropertyRef Name="HODUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProgramLevel_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="0..1" />
+          <End Role="tblProgramLevel" Type="Self.tblProgramLevel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblProgramLevel">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProgramMaster_ProgramLevel">
+          <End Role="tblProgramLevel" Type="Self.tblProgramLevel" Multiplicity="1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblProgramLevel">
+              <PropertyRef Name="ProgramLevelID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="ProgramLevelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProgramMaster_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Specialization_Branch">
+          <End Role="tblBranch" Type="Self.tblBranch" Multiplicity="0..1" />
+          <End Role="tblSpecialization" Type="Self.tblSpecialization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblBranch">
+              <PropertyRef Name="BranchID" />
+            </Principal>
+            <Dependent Role="tblSpecialization">
+              <PropertyRef Name="BranchID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Specialization_Program">
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="1" />
+          <End Role="tblSpecialization" Type="Self.tblSpecialization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblProgramMaster">
+              <PropertyRef Name="ProgramMasterID" />
+            </Principal>
+            <Dependent Role="tblSpecialization">
+              <PropertyRef Name="ProgramID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblBranch_Program">
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="1" />
+          <End Role="tblBranch" Type="Self.tblBranch" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblProgramMaster">
+              <PropertyRef Name="ProgramMasterID" />
+            </Principal>
+            <Dependent Role="tblBranch">
+              <PropertyRef Name="ProgramID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblBranch_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="1" />
+          <End Role="tblBranch" Type="Self.tblBranch" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblBranch">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblBranch_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblBranch" Type="Self.tblBranch" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblBranch">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblCourse_tblEmployee">
+          <End Role="tblEmployee" Type="Self.tblEmployee" Multiplicity="0..1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblEmployee">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="CoordinatorUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblCourse_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblCourse_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblDepartment_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblSchools">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblEmployee_tblUsers">
+          <End Role="tblUsers" Type="Self.tblUsers" Multiplicity="1" />
+          <End Role="tblEmployee" Type="Self.tblEmployee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUsers">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblEmployee">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFacultyCourseAssignment_tblCourse">
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="1" />
+          <End Role="tblFacultyCourseAssignment" Type="Self.tblFacultyCourseAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCourse">
+              <PropertyRef Name="CourseID" />
+            </Principal>
+            <Dependent Role="tblFacultyCourseAssignment">
+              <PropertyRef Name="CourseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFacultyCourseAssignment_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="1" />
+          <End Role="tblFacultyCourseAssignment" Type="Self.tblFacultyCourseAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblFacultyCourseAssignment">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFacultyCourseAssignment_tblUniversity">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblFacultyCourseAssignment" Type="Self.tblFacultyCourseAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblFacultyCourseAssignment">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFacultyCourseAssignment_tblUsers">
+          <End Role="tblUsers" Type="Self.tblUsers" Multiplicity="1" />
+          <End Role="tblFacultyCourseAssignment" Type="Self.tblFacultyCourseAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUsers">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblFacultyCourseAssignment">
+              <PropertyRef Name="FacultyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblProgramLevel_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="0..1" />
+          <End Role="tblProgramLevel" Type="Self.tblProgramLevel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblProgramLevel">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblProgramMaster_tblEmployee">
+          <End Role="tblEmployee" Type="Self.tblEmployee" Multiplicity="0..1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblEmployee">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="CoordinatorUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblProgramMaster_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblProgramMaster_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblSpecialization_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="1" />
+          <End Role="tblSpecialization" Type="Self.tblSpecialization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblSpecialization">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblSpecialization_tblUniversity">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblSpecialization" Type="Self.tblSpecialization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblSpecialization">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserSchools_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="1" />
+          <End Role="tblUserSchools" Type="Self.tblUserSchools" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblUserSchools">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserSchools_tblUniversity">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblUserSchools" Type="Self.tblUserSchools" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblUserSchools">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserSchools_tblUsers">
+          <End Role="tblUsers" Type="Self.tblUsers" Multiplicity="1" />
+          <End Role="tblUserSchools" Type="Self.tblUserSchools" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUsers">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblUserSchools">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserUniversities_tblUniversity">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblUserUniversities" Type="Self.tblUserUniversities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblUserUniversities">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserUniversities_tblUsers">
+          <End Role="tblUsers" Type="Self.tblUsers" Multiplicity="1" />
+          <End Role="tblUserUniversities" Type="Self.tblUserUniversities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUsers">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblUserUniversities">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_U2UVirtualTeaching_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchools" Multiplicity="1" />
+          <End Role="U2UVirtualTeaching" Type="Self.U2UVirtualTeaching" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeaching">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_U2UVirtualTeaching_tblUniversity">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="U2UVirtualTeaching" Type="Self.U2UVirtualTeaching" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeaching">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_U2UVirtualTeaching_tblUsers">
+          <End Role="tblUsers" Type="Self.tblUsers" Multiplicity="1" />
+          <End Role="U2UVirtualTeaching" Type="Self.U2UVirtualTeaching" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUsers">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeaching">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_U2UVirtualTeachingCourse_tblCourse">
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="1" />
+          <End Role="U2UVirtualTeachingCourse" Type="Self.U2UVirtualTeachingCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCourse">
+              <PropertyRef Name="CourseID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeachingCourse">
+              <PropertyRef Name="CourseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_U2UVirtualTeachingCourse_U2UVirtualTeaching">
+          <End Role="U2UVirtualTeaching" Type="Self.U2UVirtualTeaching" Multiplicity="1" />
+          <End Role="U2UVirtualTeachingCourse" Type="Self.U2UVirtualTeachingCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="U2UVirtualTeaching">
+              <PropertyRef Name="U2UTeachingID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeachingCourse">
+              <PropertyRef Name="U2UHeaderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ICFAISMSModelStoreContainer">
+          <EntitySet Name="U2UVirtualTeaching" EntityType="Self.U2UVirtualTeaching" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="U2UVirtualTeachingCourse" EntityType="Self.U2UVirtualTeachingCourse" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblBranch" EntityType="Self.tblBranch" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblCategories" EntityType="Self.tblCategories" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblCourse" EntityType="Self.tblCourse" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblEmployee" EntityType="Self.tblEmployee" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblFacultyCourseAssignment" EntityType="Self.tblFacultyCourseAssignment" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblProgramLevel" EntityType="Self.tblProgramLevel" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblProgramMaster" EntityType="Self.tblProgramMaster" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblSchools" EntityType="Self.tblSchools" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblSpecialization" EntityType="Self.tblSpecialization" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblStates" EntityType="Self.tblStates" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblUniversity" EntityType="Self.tblUniversity" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblUsers" EntityType="Self.tblUsers" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblUserSchools" EntityType="Self.tblUserSchools" Schema="ICFAISMS" store:Type="Tables" />
+          <EntitySet Name="tblUserUniversities" EntityType="Self.tblUserUniversities" Schema="ICFAISMS" store:Type="Tables" />
+          <AssociationSet Name="FK_Course_ProgramMaster" Association="Self.FK_Course_ProgramMaster">
+            <End Role="tblProgramMaster" EntitySet="tblProgramMaster" />
+            <End Role="tblCourse" EntitySet="tblCourse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Course_University" Association="Self.FK_Course_University">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblCourse" EntitySet="tblCourse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Department_HOD" Association="Self.FK_Department_HOD">
+            <End Role="tblUsers" EntitySet="tblUsers" />
+            <End Role="tblSchools" EntitySet="tblSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProgramLevel_University" Association="Self.FK_ProgramLevel_University">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblProgramLevel" EntitySet="tblProgramLevel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProgramMaster_ProgramLevel" Association="Self.FK_ProgramMaster_ProgramLevel">
+            <End Role="tblProgramLevel" EntitySet="tblProgramLevel" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProgramMaster_University" Association="Self.FK_ProgramMaster_University">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Specialization_Branch" Association="Self.FK_Specialization_Branch">
+            <End Role="tblBranch" EntitySet="tblBranch" />
+            <End Role="tblSpecialization" EntitySet="tblSpecialization" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Specialization_Program" Association="Self.FK_Specialization_Program">
+            <End Role="tblProgramMaster" EntitySet="tblProgramMaster" />
+            <End Role="tblSpecialization" EntitySet="tblSpecialization" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblBranch_Program" Association="Self.FK_tblBranch_Program">
+            <End Role="tblProgramMaster" EntitySet="tblProgramMaster" />
+            <End Role="tblBranch" EntitySet="tblBranch" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblBranch_tblSchools" Association="Self.FK_tblBranch_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblBranch" EntitySet="tblBranch" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblBranch_University" Association="Self.FK_tblBranch_University">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblBranch" EntitySet="tblBranch" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblCourse_tblEmployee" Association="Self.FK_tblCourse_tblEmployee">
+            <End Role="tblEmployee" EntitySet="tblEmployee" />
+            <End Role="tblCourse" EntitySet="tblCourse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblCourse_tblSchools" Association="Self.FK_tblCourse_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblCourse" EntitySet="tblCourse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblCourse_University" Association="Self.FK_tblCourse_University">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblCourse" EntitySet="tblCourse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblDepartment_University" Association="Self.FK_tblDepartment_University">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblSchools" EntitySet="tblSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblEmployee_tblUsers" Association="Self.FK_tblEmployee_tblUsers">
+            <End Role="tblUsers" EntitySet="tblUsers" />
+            <End Role="tblEmployee" EntitySet="tblEmployee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFacultyCourseAssignment_tblCourse" Association="Self.FK_tblFacultyCourseAssignment_tblCourse">
+            <End Role="tblCourse" EntitySet="tblCourse" />
+            <End Role="tblFacultyCourseAssignment" EntitySet="tblFacultyCourseAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFacultyCourseAssignment_tblSchools" Association="Self.FK_tblFacultyCourseAssignment_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblFacultyCourseAssignment" EntitySet="tblFacultyCourseAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFacultyCourseAssignment_tblUniversity" Association="Self.FK_tblFacultyCourseAssignment_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblFacultyCourseAssignment" EntitySet="tblFacultyCourseAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFacultyCourseAssignment_tblUsers" Association="Self.FK_tblFacultyCourseAssignment_tblUsers">
+            <End Role="tblUsers" EntitySet="tblUsers" />
+            <End Role="tblFacultyCourseAssignment" EntitySet="tblFacultyCourseAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblProgramLevel_University" Association="Self.FK_tblProgramLevel_University">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblProgramLevel" EntitySet="tblProgramLevel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblProgramMaster_tblEmployee" Association="Self.FK_tblProgramMaster_tblEmployee">
+            <End Role="tblEmployee" EntitySet="tblEmployee" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblProgramMaster_tblSchools" Association="Self.FK_tblProgramMaster_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblProgramMaster_University" Association="Self.FK_tblProgramMaster_University">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblSpecialization_tblSchools" Association="Self.FK_tblSpecialization_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblSpecialization" EntitySet="tblSpecialization" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblSpecialization_tblUniversity" Association="Self.FK_tblSpecialization_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblSpecialization" EntitySet="tblSpecialization" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserSchools_tblSchools" Association="Self.FK_tblUserSchools_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblUserSchools" EntitySet="tblUserSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserSchools_tblUniversity" Association="Self.FK_tblUserSchools_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblUserSchools" EntitySet="tblUserSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserSchools_tblUsers" Association="Self.FK_tblUserSchools_tblUsers">
+            <End Role="tblUsers" EntitySet="tblUsers" />
+            <End Role="tblUserSchools" EntitySet="tblUserSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserUniversities_tblUniversity" Association="Self.FK_tblUserUniversities_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="tblUserUniversities" EntitySet="tblUserUniversities" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserUniversities_tblUsers" Association="Self.FK_tblUserUniversities_tblUsers">
+            <End Role="tblUsers" EntitySet="tblUsers" />
+            <End Role="tblUserUniversities" EntitySet="tblUserUniversities" />
+          </AssociationSet>
+          <AssociationSet Name="FK_U2UVirtualTeaching_tblSchools" Association="Self.FK_U2UVirtualTeaching_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="U2UVirtualTeaching" EntitySet="U2UVirtualTeaching" />
+          </AssociationSet>
+          <AssociationSet Name="FK_U2UVirtualTeaching_tblUniversity" Association="Self.FK_U2UVirtualTeaching_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversity" />
+            <End Role="U2UVirtualTeaching" EntitySet="U2UVirtualTeaching" />
+          </AssociationSet>
+          <AssociationSet Name="FK_U2UVirtualTeaching_tblUsers" Association="Self.FK_U2UVirtualTeaching_tblUsers">
+            <End Role="tblUsers" EntitySet="tblUsers" />
+            <End Role="U2UVirtualTeaching" EntitySet="U2UVirtualTeaching" />
+          </AssociationSet>
+          <AssociationSet Name="FK_U2UVirtualTeachingCourse_tblCourse" Association="Self.FK_U2UVirtualTeachingCourse_tblCourse">
+            <End Role="tblCourse" EntitySet="tblCourse" />
+            <End Role="U2UVirtualTeachingCourse" EntitySet="U2UVirtualTeachingCourse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_U2UVirtualTeachingCourse_U2UVirtualTeaching" Association="Self.FK_U2UVirtualTeachingCourse_U2UVirtualTeaching">
+            <End Role="U2UVirtualTeaching" EntitySet="U2UVirtualTeaching" />
+            <End Role="U2UVirtualTeachingCourse" EntitySet="U2UVirtualTeachingCourse" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ICFAISMSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tblBranch">
+          <Key>
+            <PropertyRef Name="BranchID" />
+          </Key>
+          <Property Name="BranchID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BranchName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BranchShortName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ProgramID" Type="Int32" Nullable="false" />
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="SchoolID" Type="Int32" Nullable="false" />
+          <Property Name="DisplayOrder" Type="Int32" />
+          <NavigationProperty Name="tblProgramMaster" Relationship="Self.FK_tblBranch_Program" FromRole="tblBranch" ToRole="tblProgramMaster" />
+          <NavigationProperty Name="tblSchool" Relationship="Self.FK_tblBranch_tblSchools" FromRole="tblBranch" ToRole="tblSchools" />
+          <NavigationProperty Name="tblUniversity" Relationship="Self.FK_tblBranch_University" FromRole="tblBranch" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblSpecializations" Relationship="ICFAISMSModel.FK_Specialization_Branch" FromRole="tblBranch" ToRole="tblSpecialization" />
+        </EntityType>
+        <EntityType Name="tblCategory">
+          <Key>
+            <PropertyRef Name="CategoryID" />
+          </Key>
+          <Property Name="CategoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tblCourse">
+          <Key>
+            <PropertyRef Name="CourseID" />
+          </Key>
+          <Property Name="CourseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CourseCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CourseName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ShortName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ProgramMasterID" Type="Int32" Nullable="false" />
+          <Property Name="Sessions" Type="Int32" />
+          <Property Name="PeriodsPerWeek" Type="Int32" />
+          <Property Name="Credits" Type="Int32" Nullable="false" />
+          <Property Name="Evaluation" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Offerings" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AllowFeedback" Type="Boolean" />
+          <Property Name="AuditCourse" Type="Boolean" />
+          <Property Name="DisciplineBased" Type="Boolean" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CoordinatorUserID" Type="Int32" />
+          <Property Name="Prerequisites" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="SchoolID" Type="Int32" Nullable="false" />
+          <Property Name="L" Type="Int32" />
+          <Property Name="P" Type="Int32" />
+          <Property Name="T" Type="Int32" />
+          <Property Name="U" Type="Int32" />
+          <Property Name="CourseType" Type="Int32" />
+          <NavigationProperty Name="tblProgramMaster" Relationship="Self.FK_Course_ProgramMaster" FromRole="tblCourse" ToRole="tblProgramMaster" />
+          <NavigationProperty Name="tblUniversity" Relationship="Self.FK_Course_University" FromRole="tblCourse" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblEmployee" Relationship="Self.FK_tblCourse_tblEmployee" FromRole="tblCourse" ToRole="tblEmployee" />
+          <NavigationProperty Name="tblSchool" Relationship="Self.FK_tblCourse_tblSchools" FromRole="tblCourse" ToRole="tblSchools" />
+          <NavigationProperty Name="tblUniversity1" Relationship="Self.FK_tblCourse_University" FromRole="tblCourse" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblFacultyCourseAssignments" Relationship="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblCourse" FromRole="tblCourse" ToRole="tblFacultyCourseAssignment" />
+          <NavigationProperty Name="U2UVirtualTeachingCourse" Relationship="ICFAISMSModel.FK_U2UVirtualTeachingCourse_tblCourse" FromRole="tblCourse" ToRole="U2UVirtualTeachingCourse" />
+        </EntityType>
+        <EntityType Name="tblEmployee">
+          <Key>
+            <PropertyRef Name="EmployeeID" />
+          </Key>
+          <Property Name="EmployeeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EmployeeCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Title" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="JoiningDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="ExitDate" Type="DateTime" Precision="7" />
+          <Property Name="Salary" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DateOfBirth" Type="DateTime" Precision="7" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="State" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Country" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PostalCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EmergencyContactName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EmergencyContactPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Qualifications" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Experience" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="PhotoPath" Type="String" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DesignationID" Type="Int32" />
+          <Property Name="IsTeachingStaff" Type="Boolean" Nullable="false" />
+          <Property Name="FacultyType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tblCourses" Relationship="Self.FK_tblCourse_tblEmployee" FromRole="tblEmployee" ToRole="tblCourse" />
+          <NavigationProperty Name="tblProgramMasters" Relationship="Self.FK_tblProgramMaster_tblEmployee" FromRole="tblEmployee" ToRole="tblProgramMaster" />
+          <NavigationProperty Name="tblUser" Relationship="ICFAISMSModel.FK_tblEmployee_tblUsers" FromRole="tblEmployee" ToRole="tblUser" />
+        </EntityType>
+        <EntityType Name="tblProgramLevel">
+          <Key>
+            <PropertyRef Name="ProgramLevelID" />
+          </Key>
+          <Property Name="ProgramLevelID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LevelName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ShortName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="tblUniversity" Relationship="Self.FK_ProgramLevel_University" FromRole="tblProgramLevel" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblProgramMasters" Relationship="Self.FK_ProgramMaster_ProgramLevel" FromRole="tblProgramLevel" ToRole="tblProgramMaster" />
+          <NavigationProperty Name="tblUniversity1" Relationship="Self.FK_tblProgramLevel_University" FromRole="tblProgramLevel" ToRole="tblUniversity" />
+        </EntityType>
+        <EntityType Name="tblProgramMaster">
+          <Key>
+            <PropertyRef Name="ProgramMasterID" />
+          </Key>
+          <Property Name="ProgramMasterID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProgramLevelID" Type="Int32" Nullable="false" />
+          <Property Name="ProgramName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ShortName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DurationYears" Type="Int32" />
+          <Property Name="DurationSemesters" Type="Int32" Nullable="false" />
+          <Property Name="TotalCredits" Type="Int32" Nullable="false" />
+          <Property Name="MinCreditsPerSemester" Type="Int32" />
+          <Property Name="MaxCreditsPerSemester" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="HasSpecializations" Type="Boolean" Nullable="false" />
+          <Property Name="CoordinatorUserID" Type="Int32" />
+          <Property Name="ProgramEmail" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="EligibilityCriteria" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ApprovalStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ApprovedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ApprovedDate" Type="DateTime" Precision="7" />
+          <Property Name="EstablishedDate" Type="DateTime" Precision="7" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="SchoolID" Type="Int32" Nullable="false" />
+          <Property Name="HasBranch" Type="Boolean" Nullable="false" />
+          <Property Name="HasStream" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="tblBranches" Relationship="Self.FK_tblBranch_Program" FromRole="tblProgramMaster" ToRole="tblBranch" />
+          <NavigationProperty Name="tblCourses" Relationship="Self.FK_Course_ProgramMaster" FromRole="tblProgramMaster" ToRole="tblCourse" />
+          <NavigationProperty Name="tblEmployee" Relationship="Self.FK_tblProgramMaster_tblEmployee" FromRole="tblProgramMaster" ToRole="tblEmployee" />
+          <NavigationProperty Name="tblProgramLevel" Relationship="Self.FK_ProgramMaster_ProgramLevel" FromRole="tblProgramMaster" ToRole="tblProgramLevel" />
+          <NavigationProperty Name="tblUniversity" Relationship="Self.FK_ProgramMaster_University" FromRole="tblProgramMaster" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblSchool" Relationship="Self.FK_tblProgramMaster_tblSchools" FromRole="tblProgramMaster" ToRole="tblSchools" />
+          <NavigationProperty Name="tblUniversity1" Relationship="Self.FK_tblProgramMaster_University" FromRole="tblProgramMaster" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblSpecializations" Relationship="ICFAISMSModel.FK_Specialization_Program" FromRole="tblProgramMaster" ToRole="tblSpecialization" />
+        </EntityType>
+        <EntityType Name="tblSchool">
+          <Key>
+            <PropertyRef Name="SchoolID" />
+          </Key>
+          <Property Name="SchoolID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SchoolName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ShortName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="HODUserID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="DepartmentEmail" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DepartmentPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OfficeLocation" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="Grading" Type="Int16" />
+          <NavigationProperty Name="tblBranches" Relationship="Self.FK_tblBranch_tblSchools" FromRole="tblSchools" ToRole="tblBranch" />
+          <NavigationProperty Name="tblCourses" Relationship="Self.FK_tblCourse_tblSchools" FromRole="tblSchools" ToRole="tblCourse" />
+          <NavigationProperty Name="tblProgramMasters" Relationship="Self.FK_tblProgramMaster_tblSchools" FromRole="tblSchools" ToRole="tblProgramMaster" />
+          <NavigationProperty Name="tblUniversity" Relationship="Self.FK_tblDepartment_University" FromRole="tblSchools" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblUserSchools" Relationship="Self.FK_tblUserSchools_tblSchools" FromRole="tblSchools" ToRole="tblUserSchools" />
+          <NavigationProperty Name="tblFacultyCourseAssignments" Relationship="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblSchools" FromRole="tblSchool" ToRole="tblFacultyCourseAssignment" />
+          <NavigationProperty Name="U2UVirtualTeaching" Relationship="ICFAISMSModel.FK_U2UVirtualTeaching_tblSchools" FromRole="tblSchool" ToRole="U2UVirtualTeaching" />
+          <NavigationProperty Name="tblSpecializations" Relationship="ICFAISMSModel.FK_tblSpecialization_tblSchools" FromRole="tblSchool" ToRole="tblSpecialization" />
+          <NavigationProperty Name="tblUser" Relationship="ICFAISMSModel.FK_Department_HOD" FromRole="tblSchool" ToRole="tblUser" />
+        </EntityType>
+        <EntityType Name="tblUniversity">
+          <Key>
+            <PropertyRef Name="UniversityID" />
+          </Key>
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UniversityName" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ShortName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="State" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Country" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PostalCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ContactEmail" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="ContactPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AlternatePhone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Website" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="Logo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Favicon" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="UniversityTypeID" Type="Int32" />
+          <Property Name="EstablishedYear" Type="Int32" />
+          <Property Name="Affiliation" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="AccreditationInfo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CustomConfiguration" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MenuTemplateID" Type="Int32" />
+          <Property Name="RoleTemplateID" Type="Int32" />
+          <Property Name="ThemeConfiguration" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TimeZone" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Language" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Currency" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="AcademicCalendar" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="IsVerified" Type="Boolean" Nullable="false" />
+          <Property Name="VerificationDate" Type="DateTime" Precision="7" />
+          <Property Name="VerifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="LicenseType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="LicenseExpiryDate" Type="DateTime" Precision="7" />
+          <Property Name="MaxStudents" Type="Int32" />
+          <Property Name="MaxFaculty" Type="Int32" />
+          <Property Name="MaxStaff" Type="Int32" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="RowVersion" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="tblBranches" Relationship="Self.FK_tblBranch_University" FromRole="tblUniversity" ToRole="tblBranch" />
+          <NavigationProperty Name="tblCourses" Relationship="Self.FK_Course_University" FromRole="tblUniversity" ToRole="tblCourse" />
+          <NavigationProperty Name="tblCourses1" Relationship="Self.FK_tblCourse_University" FromRole="tblUniversity" ToRole="tblCourse" />
+          <NavigationProperty Name="tblProgramLevels" Relationship="Self.FK_ProgramLevel_University" FromRole="tblUniversity" ToRole="tblProgramLevel" />
+          <NavigationProperty Name="tblProgramLevels1" Relationship="Self.FK_tblProgramLevel_University" FromRole="tblUniversity" ToRole="tblProgramLevel" />
+          <NavigationProperty Name="tblProgramMasters" Relationship="Self.FK_ProgramMaster_University" FromRole="tblUniversity" ToRole="tblProgramMaster" />
+          <NavigationProperty Name="tblProgramMasters1" Relationship="Self.FK_tblProgramMaster_University" FromRole="tblUniversity" ToRole="tblProgramMaster" />
+          <NavigationProperty Name="tblSchools" Relationship="Self.FK_tblDepartment_University" FromRole="tblUniversity" ToRole="tblSchools" />
+          <NavigationProperty Name="tblUserSchools" Relationship="Self.FK_tblUserSchools_tblUniversity" FromRole="tblUniversity" ToRole="tblUserSchools" />
+          <NavigationProperty Name="tblUserUniversities" Relationship="Self.FK_tblUserUniversities_tblUniversity" FromRole="tblUniversity" ToRole="tblUserUniversities" />
+          <NavigationProperty Name="tblFacultyCourseAssignments" Relationship="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblUniversity" FromRole="tblUniversity" ToRole="tblFacultyCourseAssignment" />
+          <NavigationProperty Name="U2UVirtualTeaching" Relationship="ICFAISMSModel.FK_U2UVirtualTeaching_tblUniversity" FromRole="tblUniversity" ToRole="U2UVirtualTeaching" />
+          <NavigationProperty Name="tblSpecializations" Relationship="ICFAISMSModel.FK_tblSpecialization_tblUniversity" FromRole="tblUniversity" ToRole="tblSpecialization" />
+        </EntityType>
+        <EntityType Name="tblUserSchool">
+          <Key>
+            <PropertyRef Name="UserSchoolID" />
+          </Key>
+          <Property Name="UserSchoolID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SchoolID" Type="Int32" Nullable="false" />
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tblSchool" Relationship="Self.FK_tblUserSchools_tblSchools" FromRole="tblUserSchools" ToRole="tblSchools" />
+          <NavigationProperty Name="tblUniversity" Relationship="Self.FK_tblUserSchools_tblUniversity" FromRole="tblUserSchools" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblUser" Relationship="ICFAISMSModel.FK_tblUserSchools_tblUsers" FromRole="tblUserSchool" ToRole="tblUser" />
+        </EntityType>
+        <EntityType Name="tblUserUniversity">
+          <Key>
+            <PropertyRef Name="UserUniversityID" />
+          </Key>
+          <Property Name="UserUniversityID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UniversityID" Type="String" MaxLength="450" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RoleHierarchyLevel" Type="Int32" />
+          <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
+          <Property Name="CanManageUsers" Type="Boolean" Nullable="false" />
+          <Property Name="SystemWideAccess" Type="Boolean" Nullable="false" />
+          <Property Name="JoiningDate" Type="DateTime" Precision="7" />
+          <Property Name="ExitDate" Type="DateTime" Precision="7" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ApprovalStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="tblUniversity" Relationship="Self.FK_tblUserUniversities_tblUniversity" FromRole="tblUserUniversities" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblUser" Relationship="ICFAISMSModel.FK_tblUserUniversities_tblUsers" FromRole="tblUserUniversity" ToRole="tblUser" />
+        </EntityType>
+        <Association Name="FK_tblBranch_Program">
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="1" />
+          <End Role="tblBranch" Type="Self.tblBranch" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblProgramMaster">
+              <PropertyRef Name="ProgramMasterID" />
+            </Principal>
+            <Dependent Role="tblBranch">
+              <PropertyRef Name="ProgramID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblBranch_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchool" Multiplicity="1" />
+          <End Role="tblBranch" Type="Self.tblBranch" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblBranch">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblBranch_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblBranch" Type="Self.tblBranch" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblBranch">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Course_ProgramMaster">
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblProgramMaster">
+              <PropertyRef Name="ProgramMasterID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="ProgramMasterID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Course_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblCourse_tblEmployee">
+          <End Role="tblEmployee" Type="Self.tblEmployee" Multiplicity="0..1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblEmployee">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="CoordinatorUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblCourse_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchool" Multiplicity="1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblCourse_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblCourse" Type="Self.tblCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblCourse">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblProgramMaster_tblEmployee">
+          <End Role="tblEmployee" Type="Self.tblEmployee" Multiplicity="0..1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblEmployee">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="CoordinatorUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProgramLevel_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="0..1" />
+          <End Role="tblProgramLevel" Type="Self.tblProgramLevel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblProgramLevel">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProgramMaster_ProgramLevel">
+          <End Role="tblProgramLevel" Type="Self.tblProgramLevel" Multiplicity="1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblProgramLevel">
+              <PropertyRef Name="ProgramLevelID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="ProgramLevelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblProgramLevel_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="0..1" />
+          <End Role="tblProgramLevel" Type="Self.tblProgramLevel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblProgramLevel">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProgramMaster_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblProgramMaster_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchool" Multiplicity="1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblProgramMaster_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblProgramMaster" Type="Self.tblProgramMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblProgramMaster">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblDepartment_University">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblSchools" Type="Self.tblSchool" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblSchools">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserSchools_tblSchools">
+          <End Role="tblSchools" Type="Self.tblSchool" Multiplicity="1" />
+          <End Role="tblUserSchools" Type="Self.tblUserSchool" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchools">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblUserSchools">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserSchools_tblUniversity">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblUserSchools" Type="Self.tblUserSchool" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblUserSchools">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserUniversities_tblUniversity">
+          <End Role="tblUniversity" Type="Self.tblUniversity" Multiplicity="1" />
+          <End Role="tblUserUniversities" Type="Self.tblUserUniversity" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblUserUniversities">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ICFAISMSEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tblBranches" EntityType="Self.tblBranch" />
+          <EntitySet Name="tblCategories" EntityType="Self.tblCategory" />
+          <EntitySet Name="tblCourses" EntityType="Self.tblCourse" />
+          <EntitySet Name="tblEmployees" EntityType="Self.tblEmployee" />
+          <EntitySet Name="tblProgramLevels" EntityType="Self.tblProgramLevel" />
+          <EntitySet Name="tblProgramMasters" EntityType="Self.tblProgramMaster" />
+          <EntitySet Name="tblSchools" EntityType="Self.tblSchool" />
+          <EntitySet Name="tblUniversities" EntityType="Self.tblUniversity" />
+          <EntitySet Name="tblUserSchools" EntityType="Self.tblUserSchool" />
+          <EntitySet Name="tblUserUniversities" EntityType="Self.tblUserUniversity" />
+          <AssociationSet Name="FK_tblBranch_Program" Association="Self.FK_tblBranch_Program">
+            <End Role="tblProgramMaster" EntitySet="tblProgramMasters" />
+            <End Role="tblBranch" EntitySet="tblBranches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblBranch_tblSchools" Association="Self.FK_tblBranch_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblBranch" EntitySet="tblBranches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblBranch_University" Association="Self.FK_tblBranch_University">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblBranch" EntitySet="tblBranches" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Course_ProgramMaster" Association="Self.FK_Course_ProgramMaster">
+            <End Role="tblProgramMaster" EntitySet="tblProgramMasters" />
+            <End Role="tblCourse" EntitySet="tblCourses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Course_University" Association="Self.FK_Course_University">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblCourse" EntitySet="tblCourses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblCourse_tblEmployee" Association="Self.FK_tblCourse_tblEmployee">
+            <End Role="tblEmployee" EntitySet="tblEmployees" />
+            <End Role="tblCourse" EntitySet="tblCourses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblCourse_tblSchools" Association="Self.FK_tblCourse_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblCourse" EntitySet="tblCourses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblCourse_University" Association="Self.FK_tblCourse_University">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblCourse" EntitySet="tblCourses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblProgramMaster_tblEmployee" Association="Self.FK_tblProgramMaster_tblEmployee">
+            <End Role="tblEmployee" EntitySet="tblEmployees" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProgramLevel_University" Association="Self.FK_ProgramLevel_University">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblProgramLevel" EntitySet="tblProgramLevels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProgramMaster_ProgramLevel" Association="Self.FK_ProgramMaster_ProgramLevel">
+            <End Role="tblProgramLevel" EntitySet="tblProgramLevels" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblProgramLevel_University" Association="Self.FK_tblProgramLevel_University">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblProgramLevel" EntitySet="tblProgramLevels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProgramMaster_University" Association="Self.FK_ProgramMaster_University">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblProgramMaster_tblSchools" Association="Self.FK_tblProgramMaster_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblProgramMaster_University" Association="Self.FK_tblProgramMaster_University">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblProgramMaster" EntitySet="tblProgramMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblDepartment_University" Association="Self.FK_tblDepartment_University">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblSchools" EntitySet="tblSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserSchools_tblSchools" Association="Self.FK_tblUserSchools_tblSchools">
+            <End Role="tblSchools" EntitySet="tblSchools" />
+            <End Role="tblUserSchools" EntitySet="tblUserSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserSchools_tblUniversity" Association="Self.FK_tblUserSchools_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblUserSchools" EntitySet="tblUserSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserUniversities_tblUniversity" Association="Self.FK_tblUserUniversities_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblUserUniversities" EntitySet="tblUserUniversities" />
+          </AssociationSet>
+          <EntitySet Name="tblFacultyCourseAssignments" EntityType="ICFAISMSModel.tblFacultyCourseAssignment" />
+          <AssociationSet Name="FK_tblFacultyCourseAssignment_tblCourse" Association="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblCourse">
+            <End Role="tblCourse" EntitySet="tblCourses" />
+            <End Role="tblFacultyCourseAssignment" EntitySet="tblFacultyCourseAssignments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFacultyCourseAssignment_tblSchools" Association="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblSchools">
+            <End Role="tblSchool" EntitySet="tblSchools" />
+            <End Role="tblFacultyCourseAssignment" EntitySet="tblFacultyCourseAssignments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFacultyCourseAssignment_tblUniversity" Association="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblFacultyCourseAssignment" EntitySet="tblFacultyCourseAssignments" />
+          </AssociationSet>
+          <EntitySet Name="U2UVirtualTeaching" EntityType="ICFAISMSModel.U2UVirtualTeaching" />
+          <EntitySet Name="U2UVirtualTeachingCourse" EntityType="ICFAISMSModel.U2UVirtualTeachingCourse" />
+          <AssociationSet Name="FK_U2UVirtualTeaching_tblSchools" Association="ICFAISMSModel.FK_U2UVirtualTeaching_tblSchools">
+            <End Role="tblSchool" EntitySet="tblSchools" />
+            <End Role="U2UVirtualTeaching" EntitySet="U2UVirtualTeaching" />
+          </AssociationSet>
+          <AssociationSet Name="FK_U2UVirtualTeaching_tblUniversity" Association="ICFAISMSModel.FK_U2UVirtualTeaching_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="U2UVirtualTeaching" EntitySet="U2UVirtualTeaching" />
+          </AssociationSet>
+          <AssociationSet Name="FK_U2UVirtualTeachingCourse_U2UVirtualTeaching" Association="ICFAISMSModel.FK_U2UVirtualTeachingCourse_U2UVirtualTeaching">
+            <End Role="U2UVirtualTeaching" EntitySet="U2UVirtualTeaching" />
+            <End Role="U2UVirtualTeachingCourse" EntitySet="U2UVirtualTeachingCourse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_U2UVirtualTeachingCourse_tblCourse" Association="ICFAISMSModel.FK_U2UVirtualTeachingCourse_tblCourse">
+            <End Role="tblCourse" EntitySet="tblCourses" />
+            <End Role="U2UVirtualTeachingCourse" EntitySet="U2UVirtualTeachingCourse" />
+          </AssociationSet>
+          <EntitySet Name="tblSpecializations" EntityType="ICFAISMSModel.tblSpecialization" />
+          <AssociationSet Name="FK_Specialization_Branch" Association="ICFAISMSModel.FK_Specialization_Branch">
+            <End Role="tblBranch" EntitySet="tblBranches" />
+            <End Role="tblSpecialization" EntitySet="tblSpecializations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Specialization_Program" Association="ICFAISMSModel.FK_Specialization_Program">
+            <End Role="tblProgramMaster" EntitySet="tblProgramMasters" />
+            <End Role="tblSpecialization" EntitySet="tblSpecializations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblSpecialization_tblSchools" Association="ICFAISMSModel.FK_tblSpecialization_tblSchools">
+            <End Role="tblSchool" EntitySet="tblSchools" />
+            <End Role="tblSpecialization" EntitySet="tblSpecializations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblSpecialization_tblUniversity" Association="ICFAISMSModel.FK_tblSpecialization_tblUniversity">
+            <End Role="tblUniversity" EntitySet="tblUniversities" />
+            <End Role="tblSpecialization" EntitySet="tblSpecializations" />
+          </AssociationSet>
+          <EntitySet Name="tblStates" EntityType="ICFAISMSModel.tblState" />
+          <EntitySet Name="tblUsers" EntityType="ICFAISMSModel.tblUser" />
+          <AssociationSet Name="FK_U2UVirtualTeaching_tblUsers" Association="ICFAISMSModel.FK_U2UVirtualTeaching_tblUsers">
+            <End Role="tblUser" EntitySet="tblUsers" />
+            <End Role="U2UVirtualTeaching" EntitySet="U2UVirtualTeaching" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblEmployee_tblUsers" Association="ICFAISMSModel.FK_tblEmployee_tblUsers">
+            <End Role="tblUser" EntitySet="tblUsers" />
+            <End Role="tblEmployee" EntitySet="tblEmployees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFacultyCourseAssignment_tblUsers" Association="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblUsers">
+            <End Role="tblUser" EntitySet="tblUsers" />
+            <End Role="tblFacultyCourseAssignment" EntitySet="tblFacultyCourseAssignments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Department_HOD" Association="ICFAISMSModel.FK_Department_HOD">
+            <End Role="tblUser" EntitySet="tblUsers" />
+            <End Role="tblSchool" EntitySet="tblSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserSchools_tblUsers" Association="ICFAISMSModel.FK_tblUserSchools_tblUsers">
+            <End Role="tblUser" EntitySet="tblUsers" />
+            <End Role="tblUserSchool" EntitySet="tblUserSchools" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblUserUniversities_tblUsers" Association="ICFAISMSModel.FK_tblUserUniversities_tblUsers">
+            <End Role="tblUser" EntitySet="tblUsers" />
+            <End Role="tblUserUniversity" EntitySet="tblUserUniversities" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="tblFacultyCourseAssignment">
+          <Key>
+            <PropertyRef Name="AssignmentID" />
+          </Key>
+          <Property Name="AssignmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UniversityID" Type="String" Nullable="false" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="FacultyID" Type="String" Nullable="false" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="CourseID" Type="Int32" Nullable="false" />
+          <Property Name="SectionID" Type="Int32" />
+          <Property Name="AcademicYear" Type="Int32" Nullable="false" />
+          <Property Name="SchoolID" Type="Int32" Nullable="false" />
+          <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedIPAddress" Type="String" Nullable="false" MaxLength="45" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="tblCourse" Relationship="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblCourse" FromRole="tblFacultyCourseAssignment" ToRole="tblCourse" />
+          <NavigationProperty Name="tblSchool" Relationship="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblSchools" FromRole="tblFacultyCourseAssignment" ToRole="tblSchool" />
+          <NavigationProperty Name="tblUniversity" Relationship="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblUniversity" FromRole="tblFacultyCourseAssignment" ToRole="tblUniversity" />
+          <NavigationProperty Name="tblUser" Relationship="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblUsers" FromRole="tblFacultyCourseAssignment" ToRole="tblUser" />
+        </EntityType>
+        <Association Name="FK_tblFacultyCourseAssignment_tblCourse">
+          <End Type="ICFAISMSModel.tblCourse" Role="tblCourse" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblFacultyCourseAssignment" Role="tblFacultyCourseAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCourse">
+              <PropertyRef Name="CourseID" />
+            </Principal>
+            <Dependent Role="tblFacultyCourseAssignment">
+              <PropertyRef Name="CourseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFacultyCourseAssignment_tblSchools">
+          <End Type="ICFAISMSModel.tblSchool" Role="tblSchool" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblFacultyCourseAssignment" Role="tblFacultyCourseAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchool">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblFacultyCourseAssignment">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFacultyCourseAssignment_tblUniversity">
+          <End Type="ICFAISMSModel.tblUniversity" Role="tblUniversity" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblFacultyCourseAssignment" Role="tblFacultyCourseAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblFacultyCourseAssignment">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="U2UVirtualTeaching">
+          <Key>
+            <PropertyRef Name="U2UTeachingID" />
+          </Key>
+          <Property Name="U2UTeachingID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="String" Nullable="false" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="UniversityID" Type="String" Nullable="false" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="SchoolID" Type="Int32" Nullable="false" />
+          <Property Name="MobileNumber" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="EmailID" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="IsSubmitted" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tblSchool" Relationship="ICFAISMSModel.FK_U2UVirtualTeaching_tblSchools" FromRole="U2UVirtualTeaching" ToRole="tblSchool" />
+          <NavigationProperty Name="tblUniversity" Relationship="ICFAISMSModel.FK_U2UVirtualTeaching_tblUniversity" FromRole="U2UVirtualTeaching" ToRole="tblUniversity" />
+          <NavigationProperty Name="U2UVirtualTeachingCourse" Relationship="ICFAISMSModel.FK_U2UVirtualTeachingCourse_U2UVirtualTeaching" FromRole="U2UVirtualTeaching" ToRole="U2UVirtualTeachingCourse" />
+          <NavigationProperty Name="tblUser" Relationship="ICFAISMSModel.FK_U2UVirtualTeaching_tblUsers" FromRole="U2UVirtualTeaching" ToRole="tblUser" />
+        </EntityType>
+        <EntityType Name="U2UVirtualTeachingCourse">
+          <Key>
+            <PropertyRef Name="U2UCourseID" />
+          </Key>
+          <Property Name="U2UCourseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="U2UHeaderID" Type="Int32" Nullable="false" />
+          <Property Name="CourseID" Type="Int32" Nullable="false" />
+          <Property Name="Monday" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Tuesday" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Wednesday" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Thursday" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Friday" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Saturday" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Sunday" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Mode" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="TotalWeeklyHours" Type="Decimal" Precision="11" Scale="2" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="U2UVirtualTeaching" Relationship="ICFAISMSModel.FK_U2UVirtualTeachingCourse_U2UVirtualTeaching" FromRole="U2UVirtualTeachingCourse" ToRole="U2UVirtualTeaching" />
+          <NavigationProperty Name="tblCourse" Relationship="ICFAISMSModel.FK_U2UVirtualTeachingCourse_tblCourse" FromRole="U2UVirtualTeachingCourse" ToRole="tblCourse" />
+        </EntityType>
+        <Association Name="FK_U2UVirtualTeaching_tblSchools">
+          <End Type="ICFAISMSModel.tblSchool" Role="tblSchool" Multiplicity="1" />
+          <End Type="ICFAISMSModel.U2UVirtualTeaching" Role="U2UVirtualTeaching" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchool">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeaching">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_U2UVirtualTeaching_tblUniversity">
+          <End Type="ICFAISMSModel.tblUniversity" Role="tblUniversity" Multiplicity="1" />
+          <End Type="ICFAISMSModel.U2UVirtualTeaching" Role="U2UVirtualTeaching" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeaching">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_U2UVirtualTeachingCourse_U2UVirtualTeaching">
+          <End Type="ICFAISMSModel.U2UVirtualTeaching" Role="U2UVirtualTeaching" Multiplicity="1" />
+          <End Type="ICFAISMSModel.U2UVirtualTeachingCourse" Role="U2UVirtualTeachingCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="U2UVirtualTeaching">
+              <PropertyRef Name="U2UTeachingID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeachingCourse">
+              <PropertyRef Name="U2UHeaderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_U2UVirtualTeachingCourse_tblCourse">
+          <End Type="ICFAISMSModel.tblCourse" Role="tblCourse" Multiplicity="1" />
+          <End Type="ICFAISMSModel.U2UVirtualTeachingCourse" Role="U2UVirtualTeachingCourse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCourse">
+              <PropertyRef Name="CourseID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeachingCourse">
+              <PropertyRef Name="CourseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tblSpecialization">
+          <Key>
+            <PropertyRef Name="SpecializationID" />
+          </Key>
+          <Property Name="SpecializationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SpecializationName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SpecializationShortName" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="StreamID" Type="Int32" />
+          <Property Name="BranchID" Type="Int32" />
+          <Property Name="ProgramID" Type="Int32" Nullable="false" />
+          <Property Name="UniversityID" Type="String" Nullable="false" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedIPAddress" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="SchoolID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="tblBranch" Relationship="ICFAISMSModel.FK_Specialization_Branch" FromRole="tblSpecialization" ToRole="tblBranch" />
+          <NavigationProperty Name="tblProgramMaster" Relationship="ICFAISMSModel.FK_Specialization_Program" FromRole="tblSpecialization" ToRole="tblProgramMaster" />
+          <NavigationProperty Name="tblSchool" Relationship="ICFAISMSModel.FK_tblSpecialization_tblSchools" FromRole="tblSpecialization" ToRole="tblSchool" />
+          <NavigationProperty Name="tblUniversity" Relationship="ICFAISMSModel.FK_tblSpecialization_tblUniversity" FromRole="tblSpecialization" ToRole="tblUniversity" />
+        </EntityType>
+        <Association Name="FK_Specialization_Branch">
+          <End Type="ICFAISMSModel.tblBranch" Role="tblBranch" Multiplicity="0..1" />
+          <End Type="ICFAISMSModel.tblSpecialization" Role="tblSpecialization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblBranch">
+              <PropertyRef Name="BranchID" />
+            </Principal>
+            <Dependent Role="tblSpecialization">
+              <PropertyRef Name="BranchID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Specialization_Program">
+          <End Type="ICFAISMSModel.tblProgramMaster" Role="tblProgramMaster" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblSpecialization" Role="tblSpecialization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblProgramMaster">
+              <PropertyRef Name="ProgramMasterID" />
+            </Principal>
+            <Dependent Role="tblSpecialization">
+              <PropertyRef Name="ProgramID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblSpecialization_tblSchools">
+          <End Type="ICFAISMSModel.tblSchool" Role="tblSchool" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblSpecialization" Role="tblSpecialization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSchool">
+              <PropertyRef Name="SchoolID" />
+            </Principal>
+            <Dependent Role="tblSpecialization">
+              <PropertyRef Name="SchoolID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblSpecialization_tblUniversity">
+          <End Type="ICFAISMSModel.tblUniversity" Role="tblUniversity" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblSpecialization" Role="tblSpecialization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUniversity">
+              <PropertyRef Name="UniversityID" />
+            </Principal>
+            <Dependent Role="tblSpecialization">
+              <PropertyRef Name="UniversityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tblState">
+          <Key>
+            <PropertyRef Name="StateID" />
+          </Key>
+          <Property Name="StateID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StateName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tblUser">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="String" Nullable="false" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="Username" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordSalt" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="SecurityStamp" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RequirePasswordReset" Type="Boolean" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="LastPasswordChangedDate" Type="DateTime" Precision="7" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="IsLocked" Type="Boolean" Nullable="false" />
+          <Property Name="LockoutEndDate" Type="DateTime" Precision="7" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="PasswordHistory" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FailedLoginAttempts" Type="Int32" />
+          <Property Name="LastLoginDate" Type="DateTime" Precision="7" />
+          <Property Name="PasswordExpiryDate" Type="DateTime" Precision="7" />
+          <Property Name="MustChangePassword" Type="Boolean" />
+          <Property Name="RowVersion" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="EmployeeorStudentID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="IsEmailSent" Type="Boolean" Nullable="false" />
+          <Property Name="EmailSentDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="U2UVirtualTeaching" Relationship="ICFAISMSModel.FK_U2UVirtualTeaching_tblUsers" FromRole="tblUser" ToRole="U2UVirtualTeaching" />
+          <NavigationProperty Name="tblEmployees" Relationship="ICFAISMSModel.FK_tblEmployee_tblUsers" FromRole="tblUser" ToRole="tblEmployee" />
+          <NavigationProperty Name="tblFacultyCourseAssignments" Relationship="ICFAISMSModel.FK_tblFacultyCourseAssignment_tblUsers" FromRole="tblUser" ToRole="tblFacultyCourseAssignment" />
+          <NavigationProperty Name="tblSchools" Relationship="ICFAISMSModel.FK_Department_HOD" FromRole="tblUser" ToRole="tblSchool" />
+          <NavigationProperty Name="tblUserSchools" Relationship="ICFAISMSModel.FK_tblUserSchools_tblUsers" FromRole="tblUser" ToRole="tblUserSchool" />
+          <NavigationProperty Name="tblUserUniversities" Relationship="ICFAISMSModel.FK_tblUserUniversities_tblUsers" FromRole="tblUser" ToRole="tblUserUniversity" />
+        </EntityType>
+        <Association Name="FK_U2UVirtualTeaching_tblUsers">
+          <End Type="ICFAISMSModel.tblUser" Role="tblUser" Multiplicity="1" />
+          <End Type="ICFAISMSModel.U2UVirtualTeaching" Role="U2UVirtualTeaching" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="U2UVirtualTeaching">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblEmployee_tblUsers">
+          <End Type="ICFAISMSModel.tblUser" Role="tblUser" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblEmployee" Role="tblEmployee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblEmployee">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFacultyCourseAssignment_tblUsers">
+          <End Type="ICFAISMSModel.tblUser" Role="tblUser" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblFacultyCourseAssignment" Role="tblFacultyCourseAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblFacultyCourseAssignment">
+              <PropertyRef Name="FacultyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Department_HOD">
+          <End Type="ICFAISMSModel.tblUser" Role="tblUser" Multiplicity="0..1" />
+          <End Type="ICFAISMSModel.tblSchool" Role="tblSchool" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblSchool">
+              <PropertyRef Name="HODUserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserSchools_tblUsers">
+          <End Type="ICFAISMSModel.tblUser" Role="tblUser" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblUserSchool" Role="tblUserSchool" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblUserSchool">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblUserUniversities_tblUsers">
+          <End Type="ICFAISMSModel.tblUser" Role="tblUser" Multiplicity="1" />
+          <End Type="ICFAISMSModel.tblUserUniversity" Role="tblUserUniversity" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUser">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblUserUniversity">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ICFAISMSModelStoreContainer" CdmEntityContainer="ICFAISMSEntities">
+          <EntitySetMapping Name="tblBranches">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblBranch">
+              <MappingFragment StoreEntitySet="tblBranch">
+                <ScalarProperty Name="BranchID" ColumnName="BranchID" />
+                <ScalarProperty Name="BranchName" ColumnName="BranchName" />
+                <ScalarProperty Name="BranchShortName" ColumnName="BranchShortName" />
+                <ScalarProperty Name="ProgramID" ColumnName="ProgramID" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblCategories">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblCategory">
+              <MappingFragment StoreEntitySet="tblCategories">
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblCourses">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblCourse">
+              <MappingFragment StoreEntitySet="tblCourse">
+                <ScalarProperty Name="CourseID" ColumnName="CourseID" />
+                <ScalarProperty Name="CourseCode" ColumnName="CourseCode" />
+                <ScalarProperty Name="CourseName" ColumnName="CourseName" />
+                <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+                <ScalarProperty Name="ProgramMasterID" ColumnName="ProgramMasterID" />
+                <ScalarProperty Name="Sessions" ColumnName="Sessions" />
+                <ScalarProperty Name="PeriodsPerWeek" ColumnName="PeriodsPerWeek" />
+                <ScalarProperty Name="Credits" ColumnName="Credits" />
+                <ScalarProperty Name="Evaluation" ColumnName="Evaluation" />
+                <ScalarProperty Name="Offerings" ColumnName="Offerings" />
+                <ScalarProperty Name="AllowFeedback" ColumnName="AllowFeedback" />
+                <ScalarProperty Name="AuditCourse" ColumnName="AuditCourse" />
+                <ScalarProperty Name="DisciplineBased" ColumnName="DisciplineBased" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CoordinatorUserID" ColumnName="CoordinatorUserID" />
+                <ScalarProperty Name="Prerequisites" ColumnName="Prerequisites" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+                <ScalarProperty Name="L" ColumnName="L" />
+                <ScalarProperty Name="P" ColumnName="P" />
+                <ScalarProperty Name="T" ColumnName="T" />
+                <ScalarProperty Name="U" ColumnName="U" />
+                <ScalarProperty Name="CourseType" ColumnName="CourseType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblEmployees">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblEmployee">
+              <MappingFragment StoreEntitySet="tblEmployee">
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="JoiningDate" ColumnName="JoiningDate" />
+                <ScalarProperty Name="ExitDate" ColumnName="ExitDate" />
+                <ScalarProperty Name="Salary" ColumnName="Salary" />
+                <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+                <ScalarProperty Name="EmergencyContactName" ColumnName="EmergencyContactName" />
+                <ScalarProperty Name="EmergencyContactPhone" ColumnName="EmergencyContactPhone" />
+                <ScalarProperty Name="Qualifications" ColumnName="Qualifications" />
+                <ScalarProperty Name="Experience" ColumnName="Experience" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="PhotoPath" ColumnName="PhotoPath" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="DesignationID" ColumnName="DesignationID" />
+                <ScalarProperty Name="IsTeachingStaff" ColumnName="IsTeachingStaff" />
+                <ScalarProperty Name="FacultyType" ColumnName="FacultyType" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblProgramLevels">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblProgramLevel">
+              <MappingFragment StoreEntitySet="tblProgramLevel">
+                <ScalarProperty Name="ProgramLevelID" ColumnName="ProgramLevelID" />
+                <ScalarProperty Name="LevelName" ColumnName="LevelName" />
+                <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblProgramMasters">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblProgramMaster">
+              <MappingFragment StoreEntitySet="tblProgramMaster">
+                <ScalarProperty Name="ProgramMasterID" ColumnName="ProgramMasterID" />
+                <ScalarProperty Name="ProgramLevelID" ColumnName="ProgramLevelID" />
+                <ScalarProperty Name="ProgramName" ColumnName="ProgramName" />
+                <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+                <ScalarProperty Name="DurationYears" ColumnName="DurationYears" />
+                <ScalarProperty Name="DurationSemesters" ColumnName="DurationSemesters" />
+                <ScalarProperty Name="TotalCredits" ColumnName="TotalCredits" />
+                <ScalarProperty Name="MinCreditsPerSemester" ColumnName="MinCreditsPerSemester" />
+                <ScalarProperty Name="MaxCreditsPerSemester" ColumnName="MaxCreditsPerSemester" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="HasSpecializations" ColumnName="HasSpecializations" />
+                <ScalarProperty Name="CoordinatorUserID" ColumnName="CoordinatorUserID" />
+                <ScalarProperty Name="ProgramEmail" ColumnName="ProgramEmail" />
+                <ScalarProperty Name="EligibilityCriteria" ColumnName="EligibilityCriteria" />
+                <ScalarProperty Name="ApprovalStatus" ColumnName="ApprovalStatus" />
+                <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
+                <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+                <ScalarProperty Name="EstablishedDate" ColumnName="EstablishedDate" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+                <ScalarProperty Name="HasBranch" ColumnName="HasBranch" />
+                <ScalarProperty Name="HasStream" ColumnName="HasStream" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblSchools">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblSchool">
+              <MappingFragment StoreEntitySet="tblSchools">
+                <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+                <ScalarProperty Name="SchoolName" ColumnName="SchoolName" />
+                <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="HODUserID" ColumnName="HODUserID" />
+                <ScalarProperty Name="DepartmentEmail" ColumnName="DepartmentEmail" />
+                <ScalarProperty Name="DepartmentPhone" ColumnName="DepartmentPhone" />
+                <ScalarProperty Name="OfficeLocation" ColumnName="OfficeLocation" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="Grading" ColumnName="Grading" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblUniversities">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblUniversity">
+              <MappingFragment StoreEntitySet="tblUniversity">
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="UniversityName" ColumnName="UniversityName" />
+                <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+                <ScalarProperty Name="ContactEmail" ColumnName="ContactEmail" />
+                <ScalarProperty Name="ContactPhone" ColumnName="ContactPhone" />
+                <ScalarProperty Name="AlternatePhone" ColumnName="AlternatePhone" />
+                <ScalarProperty Name="Website" ColumnName="Website" />
+                <ScalarProperty Name="Logo" ColumnName="Logo" />
+                <ScalarProperty Name="Favicon" ColumnName="Favicon" />
+                <ScalarProperty Name="UniversityTypeID" ColumnName="UniversityTypeID" />
+                <ScalarProperty Name="EstablishedYear" ColumnName="EstablishedYear" />
+                <ScalarProperty Name="Affiliation" ColumnName="Affiliation" />
+                <ScalarProperty Name="AccreditationInfo" ColumnName="AccreditationInfo" />
+                <ScalarProperty Name="CustomConfiguration" ColumnName="CustomConfiguration" />
+                <ScalarProperty Name="MenuTemplateID" ColumnName="MenuTemplateID" />
+                <ScalarProperty Name="RoleTemplateID" ColumnName="RoleTemplateID" />
+                <ScalarProperty Name="ThemeConfiguration" ColumnName="ThemeConfiguration" />
+                <ScalarProperty Name="TimeZone" ColumnName="TimeZone" />
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="Currency" ColumnName="Currency" />
+                <ScalarProperty Name="AcademicCalendar" ColumnName="AcademicCalendar" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+                <ScalarProperty Name="VerificationDate" ColumnName="VerificationDate" />
+                <ScalarProperty Name="VerifiedBy" ColumnName="VerifiedBy" />
+                <ScalarProperty Name="LicenseType" ColumnName="LicenseType" />
+                <ScalarProperty Name="LicenseExpiryDate" ColumnName="LicenseExpiryDate" />
+                <ScalarProperty Name="MaxStudents" ColumnName="MaxStudents" />
+                <ScalarProperty Name="MaxFaculty" ColumnName="MaxFaculty" />
+                <ScalarProperty Name="MaxStaff" ColumnName="MaxStaff" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblUserSchools">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblUserSchool">
+              <MappingFragment StoreEntitySet="tblUserSchools">
+                <ScalarProperty Name="UserSchoolID" ColumnName="UserSchoolID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblUserUniversities">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblUserUniversity">
+              <MappingFragment StoreEntitySet="tblUserUniversities">
+                <ScalarProperty Name="UserUniversityID" ColumnName="UserUniversityID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="RoleHierarchyLevel" ColumnName="RoleHierarchyLevel" />
+                <ScalarProperty Name="IsPrimary" ColumnName="IsPrimary" />
+                <ScalarProperty Name="CanManageUsers" ColumnName="CanManageUsers" />
+                <ScalarProperty Name="SystemWideAccess" ColumnName="SystemWideAccess" />
+                <ScalarProperty Name="JoiningDate" ColumnName="JoiningDate" />
+                <ScalarProperty Name="ExitDate" ColumnName="ExitDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ApprovalStatus" ColumnName="ApprovalStatus" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblFacultyCourseAssignments">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblFacultyCourseAssignment">
+              <MappingFragment StoreEntitySet="tblFacultyCourseAssignment">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+                <ScalarProperty Name="AcademicYear" ColumnName="AcademicYear" />
+                <ScalarProperty Name="SectionID" ColumnName="SectionID" />
+                <ScalarProperty Name="CourseID" ColumnName="CourseID" />
+                <ScalarProperty Name="FacultyID" ColumnName="FacultyID" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="AssignmentID" ColumnName="AssignmentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="U2UVirtualTeaching">
+            <EntityTypeMapping TypeName="ICFAISMSModel.U2UVirtualTeaching">
+              <MappingFragment StoreEntitySet="U2UVirtualTeaching">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="IsSubmitted" ColumnName="IsSubmitted" />
+                <ScalarProperty Name="EmailID" ColumnName="EmailID" />
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="U2UTeachingID" ColumnName="U2UTeachingID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="U2UVirtualTeachingCourse">
+            <EntityTypeMapping TypeName="ICFAISMSModel.U2UVirtualTeachingCourse">
+              <MappingFragment StoreEntitySet="U2UVirtualTeachingCourse">
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="TotalWeeklyHours" ColumnName="TotalWeeklyHours" />
+                <ScalarProperty Name="Mode" ColumnName="Mode" />
+                <ScalarProperty Name="Sunday" ColumnName="Sunday" />
+                <ScalarProperty Name="Saturday" ColumnName="Saturday" />
+                <ScalarProperty Name="Friday" ColumnName="Friday" />
+                <ScalarProperty Name="Thursday" ColumnName="Thursday" />
+                <ScalarProperty Name="Wednesday" ColumnName="Wednesday" />
+                <ScalarProperty Name="Tuesday" ColumnName="Tuesday" />
+                <ScalarProperty Name="Monday" ColumnName="Monday" />
+                <ScalarProperty Name="CourseID" ColumnName="CourseID" />
+                <ScalarProperty Name="U2UHeaderID" ColumnName="U2UHeaderID" />
+                <ScalarProperty Name="U2UCourseID" ColumnName="U2UCourseID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblSpecializations">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblSpecialization">
+              <MappingFragment StoreEntitySet="tblSpecialization">
+                <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UniversityID" ColumnName="UniversityID" />
+                <ScalarProperty Name="ProgramID" ColumnName="ProgramID" />
+                <ScalarProperty Name="BranchID" ColumnName="BranchID" />
+                <ScalarProperty Name="StreamID" ColumnName="StreamID" />
+                <ScalarProperty Name="SpecializationShortName" ColumnName="SpecializationShortName" />
+                <ScalarProperty Name="SpecializationName" ColumnName="SpecializationName" />
+                <ScalarProperty Name="SpecializationID" ColumnName="SpecializationID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblStates">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblState">
+              <MappingFragment StoreEntitySet="tblStates">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="StateName" ColumnName="StateName" />
+                <ScalarProperty Name="StateID" ColumnName="StateID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblUsers">
+            <EntityTypeMapping TypeName="ICFAISMSModel.tblUser">
+              <MappingFragment StoreEntitySet="tblUsers">
+                <ScalarProperty Name="EmailSentDate" ColumnName="EmailSentDate" />
+                <ScalarProperty Name="IsEmailSent" ColumnName="IsEmailSent" />
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="EmployeeorStudentID" ColumnName="EmployeeorStudentID" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="MustChangePassword" ColumnName="MustChangePassword" />
+                <ScalarProperty Name="PasswordExpiryDate" ColumnName="PasswordExpiryDate" />
+                <ScalarProperty Name="LastLoginDate" ColumnName="LastLoginDate" />
+                <ScalarProperty Name="FailedLoginAttempts" ColumnName="FailedLoginAttempts" />
+                <ScalarProperty Name="PasswordHistory" ColumnName="PasswordHistory" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="LockoutEndDate" ColumnName="LockoutEndDate" />
+                <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="LastPasswordChangedDate" ColumnName="LastPasswordChangedDate" />
+                <ScalarProperty Name="TwoFactorEnabled" ColumnName="TwoFactorEnabled" />
+                <ScalarProperty Name="RequirePasswordReset" ColumnName="RequirePasswordReset" />
+                <ScalarProperty Name="SecurityStamp" ColumnName="SecurityStamp" />
+                <ScalarProperty Name="PasswordSalt" ColumnName="PasswordSalt" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,365 @@
+﻿@model Internship.Models.LoginViewModel
+@{
+    Layout = null;
+    ViewBag.Title = "Login";
+}
+
+<!-- Load Bootstrap Icons and Google Fonts -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
+
+<style>
+    :root {
+        --primary-700: #1E40AF;
+        --primary-500: #2563EB;
+        --accent-light: #60A5FA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+    html, body { height: 100%; }
+
+    .page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        background: #f5f7fb;
+    }
+
+    .split {
+        display: flex;
+        width: 100%;
+        max-width: 1200px;
+        margin: 32px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(16,24,40,0.12);
+    }
+
+    /* Left column: image */
+    .split .left {
+        width: 50%;
+        min-height: 520px;
+        background-image: url('@Url.Content("~/Uploads/CoverLetters/APP000001/Login1.jpg")');
+        background-size: cover;
+        background-position: center center;
+        position: relative;
+        display: block;
+    }
+
+    /* overlay for contrast */
+    .split .left::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(11, 35, 77, 0.45) 0%, rgba(96, 165, 250, 0.12) 100%);
+    }
+
+    /* Optional: left-side content (centered text or illustration) */
+    .left .left-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+        color: white;
+        text-align: center;
+    }
+
+    .left .left-content h1 {
+        font-size: 2rem;
+        letter-spacing: 0.6px;
+        font-weight: 700;
+        color: #fff;
+        text-transform: uppercase;
+    }
+
+    /* Right column: form */
+    .split .right {
+        width: 50%;
+        background: white;
+        padding: 36px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        position: relative;
+        z-index: 3;
+    }
+
+    /* Logo top-right: absolute inside right column */
+    .brand-top {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .brand-top img {
+        height: 56px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    .card-inner {
+        background: rgba(255,255,255,0.98);
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(16,24,40,0.06);
+        text-align: left;
+    }
+
+    .card-inner .header {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .card-inner .header h2 {
+        font-size: 1.25rem;
+        color: var(--primary-700);
+        margin: 0;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--primary-700);
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #E6EEF9;
+        background: #fff;
+        font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+        outline: none;
+        box-shadow: 0 6px 18px rgba(37,99,235,0.08);
+        border-color: var(--primary-700);
+    }
+
+    .captcha-box {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .captcha-img {
+        height: 44px;
+        border-radius: 8px;
+        border: 2px solid var(--primary-700);
+        display: inline-block;
+    }
+
+    .refresh-btn {
+        background: var(--primary-700);
+        color: #fff;
+        border: none;
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .btn-login {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(90deg, var(--primary-700), var(--accent-light));
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(37,99,235,0.12);
+    }
+
+    .alert-danger {
+        font-size: 0.9rem;
+        padding: 10px;
+        border-radius: 8px;
+        background: #FEE2E2;
+        color: #B91C1C;
+        border: 1px solid #FCA5A5;
+        margin-bottom: 12px;
+    }
+
+    /* Responsive: stack on small screens */
+    @@media (max-width: 900px) {
+        .split { flex-direction: column; margin: 18px; }
+        .split .left, .split .right { width: 100%; }
+        .left { min-height: 220px; order: 1; }
+        .right { order: 2; padding: 20px; }
+        .brand-top { right: 16px; top: 12px; }
+    }
+
+    @@media (max-width: 480px) {
+        .brand-top img { height: 44px; }
+        .card-inner { padding: 18px; }
+        .left .left-content h1 { font-size: 1.15rem; }
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="split">
+        <!-- Left image column -->
+        <div class="left" role="presentation" aria-hidden="false">
+            <div class="left-content">
+                <!-- Optional text/branding on left; remove or change as needed -->
+                <div>
+                    
+                    <p style="opacity: 0.95; margin-top: 745px; font-weight: 500; color: lightyellow;">Apply. Learn. Grow.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right form column -->
+        <div class="right">
+            <!-- ICFAI logo at top-right of right column -->
+            <div class="brand-top" aria-hidden="true">
+                <img src="~/Image/download.png" alt="ICFAI Group Logo" />
+            </div>
+
+            <div class="login-card">
+                <div class="card-inner animate__animated animate__fadeInUp">
+                    <div class="header">
+                        <i class="bi bi-person-circle" style="font-size:28px; text-align:center; color:var(--primary-700)"></i>
+                        <h2>Login</h2>
+                    </div>
+
+                    @using (Html.BeginForm("Login", "Login", FormMethod.Post, new { id = "loginForm", @class = "form-container" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <!-- Username -->
+                        <div class="form-group">
+                            <label for="Username"><i class="bi bi-person-fill"></i> Username</label>
+                            @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Enter your email", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="Password"><i class="bi bi-lock-fill"></i> Password</label>
+                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Enter your password", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                        </div>
+
+                        <!-- Captcha -->
+                        <div class="form-group mb-3">
+                            <label><i class="bi bi-shield-check"></i> Enter Captcha</label>
+                            <div class="captcha-box">
+                                <img id="captchaImage" src="@Url.Action("GenerateCaptcha", "Login")" alt="Captcha" class="captcha-img" />
+                                <button type="button" class="refresh-btn" id="refreshCaptcha" title="Refresh Captcha">
+                                    <i class="bi bi-arrow-clockwise" style="font-size:1rem"></i>
+                                </button>
+                                @Html.TextBoxFor(m => m.CaptchaCode, new { @class = "form-control captcha-input", placeholder = "Enter captcha", required = "required" })
+                                @*<img id="captchaImage" src="@Url.Action("GenerateCaptcha", "Login")" alt="Captcha" class="captcha-img" />*@
+                            
+                            </div>
+                            @Html.ValidationMessageFor(m => m.CaptchaCode, "", new { @class = "text-danger" })
+                        </div>
+
+                        <!-- Error Message -->
+                        if (ViewBag.ErrorMessage != null)
+                        {
+                            <div class="alert alert-danger animate__animated animate__shakeX">
+                                @ViewBag.ErrorMessage
+                            </div>
+                        }
+
+                        <!-- Login Button -->
+                        <div style="margin-top:6px;">
+                            <button type="submit" class="btn-login">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </button>
+                        </div>
+
+                        <!-- Optional: forgot password -->
+                        @* <div class="forgot-password" style="margin-top:12px; text-align:center;">
+                                <a href="@Url.Action("ForgotPassword", "Login")">Forgot Password?</a>
+                            </div> *@
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(function () {
+            // Refresh captcha function
+            function refreshCaptcha() {
+                $('#captchaImage').attr('src', '@Url.Action("GenerateCaptcha", "Login")?t=' + new Date().getTime());
+            }
+
+            // click handler
+            $('#refreshCaptcha').on('click', function () {
+                refreshCaptcha();
+                var $btn = $(this);
+                $btn.addClass('animate__animated animate__rotateIn');
+                setTimeout(function () { $btn.removeClass('animate__animated animate__rotateIn'); }, 900);
+            });
+
+            // auto refresh every 60 seconds
+            setInterval(refreshCaptcha, 60000);
+
+            // Hash password client-side before submit (if required by server)
+            $('#loginForm').on('submit', function (e) {
+                var passwordInput = $(this).find('input[name="Password"]');
+                if (passwordInput.length && passwordInput.val()) {
+                    try {
+                        var hashedHex = CryptoJS.SHA256(passwordInput.val()).toString(CryptoJS.enc.Hex);
+                        passwordInput.val(hashedHex);
+                    } catch (err) {
+                        // If hashing fails, allow submit with plain password (server should handle)
+                        console.warn('Client-side hashing failed:', err);
+                    }
+                }
+            });
+
+            // small UX: animate label on focus
+            $('.form-control').on('focus', function () {
+                $(this).closest('.form-group').find('label').addClass('animate__animated animate__pulse');
+            }).on('blur', function () {
+                $(this).closest('.form-group').find('label').removeClass('animate__animated animate__pulse');
+            });
+        });
+    </script>
+}

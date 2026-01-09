@@ -1,0 +1,720 @@
+﻿@model Internship.Models.InternshipApplicationViewModel
+
+@{
+    ViewBag.Title = "Internship Application - Step 1";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Custom Page CSS -->
+    @*<link href="~/Content/internship-form.css" rel="stylesheet" />*@
+</head>
+<body>
+
+    <section class="py-4">
+        <div class="container">
+            @using (Html.BeginForm("Step1", "Intern", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.IsOtpVerified, new { id = "IsOtpVerified" })
+
+                <div class="card border-0 shadow-lg">
+
+                    <!-- HEADER -->
+                    <div class="card-header bg-primary text-white">
+                        <div class="row align-items-center py-3">
+                            <div class="col-md-4 mb-2 mb-md-0">
+                                <img src="~/Image/download.png" alt="logo" class="img-fluid" style="height:80px; width:220px;" />
+                            </div>
+                            <div class="col-md-4 text-center mb-2 mb-md-0">
+                                <h2 class="text-white fw-bold mb-0">Application For Internship</h2>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-white">
+                                    <p class="mb-0 text-center">
+                                        <strong style="color:#ffcccc">CIT Department :</strong><br />
+                                        Plot #65, Nagarjuna Hills,<br />
+                                        Punjagutta, Hyderabad,<br />
+                                        Telangana State - 500082.
+                                    </p>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BODY -->
+                    <div class="card-body">
+
+                        <div class="accordion" id="accordionExample">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" style="font-size:large">
+                                        Personal Details
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <div class="section-body" id="body-personal" role="region" aria-labelledby="header-personal">
+                                            <div class="row">
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.FirstName, new
+                                                        {
+                                                            type = "text",
+                                                            @class = "form-control text-uppercase",
+                                                            placeholder = "First Name",
+                                                       onkeypress = "return /^[A-Za-z ]$/.test(event.key)",
+                                                       oninput = "this.value = this.value.replace(/[^A-Za-z ]/g, '')"
+                                                   })
+                                                        <label>First Name *</label>
+                                                        @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.LastName, new
+                                                        {
+                                                            type = "text",
+                                                            @class = "form-control text-uppercase",
+                                                            placeholder = "Last Name",
+                                                       onkeypress = "return /^[A-Za-z ]$/.test(event.key)",
+                                                       oninput = "this.value = this.value.replace(/[^A-Za-z ]/g, '')"
+                                                   })
+                                                        <label>Last Name *</label>
+                                                        @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.DropDownListFor(m => m.Gender,
+                         new SelectList(new[] {
+                                                                new { Value = "", Text = "-- Select Gender --" },
+                                                                new { Value = "Male", Text = "Male" },
+                                                                new { Value = "Female", Text = "Female" },
+                                                                new { Value = "Other", Text = "Other" }
+                         }, "Value", "Text"),
+                         new { @class = "form-select" })
+                                                        <label>Gender *</label>
+                                                        @Html.ValidationMessageFor(m => m.Gender, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.BirthDate, "{0:yyyy-MM-dd}", new
+                                                        {
+                                                            type = "date",
+                                                            @class = "form-control",
+                                                            placeholder = "Birth Date",
+                                                            min = "2000-01-01",
+                                                            max = "2005-12-31"
+                                                        })
+                                                        <label>Birth Date *</label>
+                                                        @Html.ValidationMessageFor(m => m.BirthDate, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.Email, new { type = "email", @class = "form-control", placeholder = "Email", id = "Email" })
+                                                        <label>Email *</label>
+                                                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.HomeNumber, new { type = "number", @class = "form-control", placeholder = "Mobile Number", id = "HomeNumber" ,maxlength="10"})
+                                                        <label>Phone Number *</label>
+                                                        @Html.ValidationMessageFor(m => m.HomeNumber, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <!--</div>-->
+                                                <!-- ADDRESS -->
+                                                <!--<div class="row mt-3">-->
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.PermStreet1, new { @class = "form-control", placeholder = "Street Address" })
+                                                        <label>Street Address *</label>
+                                                        @Html.ValidationMessageFor(m => m.PermStreet1, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.PermStreet2, new { @class = "form-control", placeholder = "Street Address Line 2" })
+                                                        <label>Street Address Line 2</label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.PermCity, new { @class = "form-control", placeholder = "City" })
+                                                        <label>City *</label>
+                                                        @Html.ValidationMessageFor(m => m.PermCity, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.DropDownListFor(m => m.StateID, Model.States,
+                         "-- Select State --", new { @class = "form-select", id = "StateID" })
+                                                        <label>State *</label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.PermPostal, new { type = "number", @class = "form-control", placeholder = "Postal Code" })
+                                                        <label>Postal Code *</label>
+                                                        @Html.ValidationMessageFor(m => m.PermPostal, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" style="font-size:large">
+                                        Academic Details
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <div class="section-body" id="body-university" role="region" aria-labelledby="header-university">
+                                            <div class="row">
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.EnrollementNumber, new { @class = "form-control", placeholder = "EnrollementNumber", id = "EnrollementNumber" })
+                                                        <label>Enrollment Number *</label>
+                                                        @Html.ValidationMessageFor(m => m.EnrollementNumber, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+
+                                                        @Html.DropDownListFor(m => m.CollegeName,
+                                                            new List<SelectListItem>
+                                                            {
+                                                                new SelectListItem { Text = "-- Select University --", Value = "" },
+                                                                new SelectListItem { Text = "ICFAI University, Hyderabad", Value = "ICFAI University,Hyderabad" },
+                                                                new SelectListItem { Text = "ICFAI University, Dehradun", Value = "ICFAI University,Dehradun" },
+                                                                new SelectListItem { Text = "ICFAI University, Jaipur", Value = "ICFAI University,Jaipur" },
+                                                                new SelectListItem { Text = "ICFAI University, Raipur", Value = "ICFAI University,Raipur" },
+                                                                new SelectListItem { Text = "ICFAI University, Ranchi", Value = "ICFAI University,Ranchi" },
+                                                                new SelectListItem { Text = "ICFAI University, Sikkim", Value = "ICFAI University,Sikkim" },
+                                                                new SelectListItem { Text = "ICFAI University, Tripura", Value = "ICFAI University,Tripura" },
+                                                                new SelectListItem { Text = "ICFAI University, Mizoram", Value = "ICFAI University,Mizoram" },
+                                                                new SelectListItem { Text = "ICFAI University, Nagaland", Value = "ICFAI University,Nagaland" },
+                                                                new SelectListItem { Text = "ICFAI University, Meghalaya", Value = "ICFAI University,Meghalaya" }
+                                                            },
+                                                            new { @class = "form-select", id = "UniversityID" })
+
+                                                        <label>University *</label>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.DropDownListFor(
+                         m => m.CompletionYear,
+                         new SelectList(
+                             Enumerable.Range(2024, 2026 - 2024)
+                                       .Reverse()
+                                       .Select(y => new { Value = y, Text = y }),
+                             "Value", "Text"),
+                         "-- Select Year --",
+                         new { @class = "form-select" }
+                     )
+                                                        <label>Completion Year *</label>
+                                                        @Html.ValidationMessageFor(m => m.CompletionYear, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.DropDownListFor(m => m.Program,
+                                                            new List<SelectListItem>
+                                                            {
+                                                                new SelectListItem { Text = "-- Select Program --", Value = "" },
+                                                                new SelectListItem { Text = "B.Tech", Value = "B.Tech" },
+                                                                new SelectListItem { Text = "BCA", Value = "BCA" },
+                                                                new SelectListItem { Text = "B.Com", Value = "B.Com" },
+                                                            },
+                                                            new { @class = "form-select", id = "ProgramId" })
+
+                                                        <label>Program *</label>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.DropDownListFor(m => m.Branch,
+                                                            new List<SelectListItem>
+                                                            {
+                                                                new SelectListItem { Text = "-- Select Branch --", Value = "" },
+
+                                                                new SelectListItem { Text = "Computer Science Engineering", Value = "CSE" },
+                                                                new SelectListItem { Text = "Electronics and Communication Engineering", Value = "ECE" },
+                                                                new SelectListItem { Text = "Mechanical Engineering", Value = "ME" },
+                                                                new SelectListItem { Text = "Civil Engineering", Value = "CE" },
+                                                                //new SelectListItem { Text = "Electrical Engineering", Value = "EEE" },
+                                                                //new SelectListItem { Text = "Commerce", Value = "COM" }
+                                                            },
+                                                            new { @class = "form-select", id = "BranchId" })
+
+                                                        <label>Branch *</label>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.Specialization, "", new { @class = "form-control", id = "SpecializationId" })
+                                                        <label>Specialization </label>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.CGPA, new { type = "number", step = "0.01", min = "0", max = "10", @class = "form-control", placeholder = "CGPA" })
+                                                        <label>CGPA *</label>
+                                                        @Html.ValidationMessageFor(m => m.CGPA, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-3 mb-2">
+                                                    <div class="form-floating">
+                                                        @* Use `UniversityMentor` or replace with your model property name for mentor *@
+                                                        @Html.TextBoxFor(m => m.UniversityMentor, new
+                                                        {
+                                                            type = "text",
+                                                            @class = "form-control",
+                                                            placeholder = "University Mentor",
+                                                       onkeypress = "return /^[A-Za-z ]$/.test(event.key)",
+                                                       oninput = "this.value = this.value.replace(/[^A-Za-z ]/g, '')"
+                                                   })
+                                                        <label>Mentor</label>
+                                                        @Html.ValidationMessageFor(m => m.UniversityMentor, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" style="font-size:large">
+                                        Upload Statement of Purpose
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <div class="section-body" id="body-sop" role="region" aria-labelledby="header-sop">
+                                            <div class="row">
+                                                <div class="col-md-6 col-lg-4 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextBoxFor(m => m.CvFile, new
+                                                        {
+                                                            type = "file",
+                                                            @class = "form-control",
+                                                            accept = ".pdf,.PDF",
+                                                            id = "CvFile"
+                                                        })
+                                                        <label>Upload (PDF only, Max 1MB) *</label>
+                                                        @Html.ValidationMessageFor(m => m.CvFile, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 col-lg-4 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.DropDownListFor(m => m.InternshipTrack,
+                         new SelectList(new[] {
+                                                                new { Value = "", Text = "-- Select Domain --" },
+                                                                new { Value = "WebTechnologies", Text = "Web Technologies" },
+                                                                new { Value = "AI & DataAnalytics", Text = "AI & DataAnalytics" },
+                                                                new { Value = "University Computerization", Text = "University Computerization" },
+                                                                new { Value = "E-Governance", Text = "E-Governance" },
+                                                                new { Value = "Others", Text = "Others" }
+                         }, "Value", "Text"),
+                         new { @class = "form-select" })
+                                                        <label>Preferred Domain *</label>
+                                                        @Html.ValidationMessageFor(m => m.InternshipTrack, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12 mb-2">
+                                                    <div class="form-floating">
+                                                        @Html.TextAreaFor(m => m.WhyThisInternship, new { @class = "form-control", placeholder = "Why do you want this internship?", style = "height:120px;" })
+                                                        <label>Why do you want to pursue this internship with us?</label>
+                                                        @Html.ValidationMessageFor(m => m.WhyThisInternship, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour" style="font-size:large">
+                                        OTP Verification
+                                    </button>
+                                </h2>
+                                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <div class="section-body" id="body-sop" role="region" aria-labelledby="header-sop">
+                                        </div>
+
+                                        <div class="row align-items-end">
+
+                                            <div class="col-md-3 mb-2">
+                                                <button type="button" class="btn btn-secondary w-100" id="btnGetOtp">
+                                                    Get OTP
+                                                </button>
+                                            </div>
+
+                                            <div class="col-md-4 mb-2 d-none" id="otpSection">
+                                                <div class="form-floating">
+                                                    @Html.TextBoxFor(m => m.EnteredOTP, new
+                                                    {
+                                                        @class = "form-control",
+                                                        maxlength = 4,
+                                                        placeholder = "Enter OTP",
+                                                        id = "EnteredOTP"
+                                                    })
+                                                    <label>Enter OTP *</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mb-2 d-none" id="verifySection">
+                                                <button type="button" class="btn btn-success w-100" id="btnVerifyOtp">
+                                                    Verify OTP
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- FORM FOOTER -->
+                                <div class="form-footer mt-3">
+                                    <div class="required-note text-danger mb-3 p-1">
+                                        Fields marked with <span class="required">*</span> are required.
+                                    </div>
+                                    <div class="required-note text-danger mb-3 p-1">
+                                        Last Date to fill the Application is 20th January.
+                                    </div>
+
+                                    <div class="text-center mb-3">
+                                        <button type="submit" class="btn btn-primary" id="btnSubmit" disabled>
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </div> <!-- /card-body -->
+
+                            <footer id="footer" class="footer">
+                                <div class="container-fluid ">
+                                    <div class="container">
+                                        <div class="copyright p-3 text-center">
+                                            © 2025 Copyright All Rights Reserved by <strong>IFHE, Hyderabad.</strong>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </footer>
+                        </div> <!-- /card -->
+
+                    </div> <!-- /container -->
+                </div>
+            }
+        </div>
+    </section>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(function () {
+            console.log("jQuery OK:", $.fn.jquery);
+            console.log("Validator OK:", typeof $.validator !== "undefined");
+        });
+
+        (function ($) {
+            $(function () {
+
+                var $sections = $('.section');
+
+                function openSection($section, animate) {
+                    // close others
+                    $sections.not($section).each(function () {
+                        var $s = $(this);
+                        $s.removeClass('open');
+                        $s.find('.section-header').attr('aria-expanded', 'false');
+                        if (animate) {
+                            $s.find('.section-body').stop(true, true).slideUp(200);
+                        } else {
+                            $s.find('.section-body').hide();
+                        }
+                    });
+
+                    // open target
+                    $section.addClass('open');
+                    $section.find('.section-header').attr('aria-expanded', 'true');
+                    var $body = $section.find('.section-body').first();
+                    if (animate) {
+                        $body.stop(true, true).slideDown(200);
+                    } else {
+                        $body.show();
+                    }
+                }
+
+                // Initialize: Personal open by default
+                var $personal = $('#section-personal');
+                if ($personal.length) {
+                    openSection($personal, false);
+                } else if ($sections.length) {
+                    openSection($sections.first(), false);
+                }
+
+                // Click handler: open clicked and close others
+                $sections.on('click', '.section-header', function (e) {
+                    var $btn = $(this);
+                    var $section = $btn.closest('.section');
+
+                    if ($section.hasClass('open')) {
+
+                        $section.removeClass('open');
+                        $section.find('.section-header').attr('aria-expanded', 'false');
+                        $section.find('.section-body').stop(true, true).slideUp(200);
+                    } else {
+                        openSection($section, true);
+                    }
+                });
+
+                $("#CvFile").on("change", function () {
+
+                    const file = this.files[0];
+
+                    if (!file) return;
+
+                    const maxSize = 1 * 1024 * 1024; // 5MB
+
+                    if (file.type !== "application/pdf") {
+                        alert("Only PDF files are allowed.");
+                        this.value = "";
+                        return;
+                    }
+
+                    if (file.size > maxSize) {
+                        alert("File size must be less than or equal to 1 MB.");
+                        this.value = "";
+                        return;
+                    }
+                });
+
+                $sections.on('keydown', '.section-header', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        $(this).trigger('click');
+                    }
+                });
+
+                $('#verificationMode').change(function () {
+                    var mode = $(this).val();
+                    if (mode) {
+                        $('#otpSection').removeClass('d-none');
+                    } else {
+                        $('#otpSection').addClass('d-none');
+                    }
+                });
+
+
+            });
+        })(jQuery);
+
+
+
+$("#btnGetOtp").click(function () {
+    let mobile = $("#HomeNumber").val();
+
+    if (!mobile) {
+        alert("Enter mobile number");
+        return;
+    }
+
+    $.post("@Url.Action("RequestOtp","U2U")",
+        { mobile: mobile },
+        function (res) {
+            if (res.success) {
+                $("#otpSection").removeClass("d-none");
+                $("#verifySection").removeClass("d-none");
+                alert("OTP sent successfully");
+            } else {
+                alert(res.message);
+            }
+        }
+    );
+});
+
+
+$("#btnVerifyOtp").click(function () {
+
+    let mobile = $("#HomeNumber").val();
+    let otp = $("#EnteredOTP").val();
+
+    if (!otp) {
+        alert("Enter OTP");
+        return;
+    }
+
+    $.post("@Url.Action("Verify", "U2U")",
+        { mobile: mobile, otp: otp },
+        function (res) {
+            if (res.success) {
+                alert("OTP Verified Successfully");
+
+                $("#IsOtpVerified").val("true");
+                $("#btnGetOtp").prop("disabled", true);
+                $("#EnteredOTP").prop("readonly", true);
+                $("#btnVerifyOtp").hide();
+
+                $("#btnSubmit").prop("disabled", false);
+            }
+            else {
+                alert("Invalid OTP");
+            }
+        }
+    );
+});
+
+@*$("#ProgramId").change(function () {
+
+    let programId = $(this).val();
+
+    $("#BranchId").html('<option value="">Loading...</option>');
+    $("#SpecializationId").html('<option value="">-- Select Specialization --</option>');
+
+    $.getJSON('@Url.Action("GetBranches")', { programId }, function (data) {
+
+        let html = '<option value="">-- Select Branch --</option>';
+
+        $.each(data, function (_, item) {
+            html += `<option value="${item.id}">${item.name}</option>`;
+        });
+
+        $("#BranchId").html(html);
+    });
+});*@
+
+@*$("#BranchId").change(function () {
+
+    let branchId = $(this).val();
+
+    $("#SpecializationId").html('<option value="">Loading...</option>');
+
+    $.getJSON('@Url.Action("GetSpecializations")', { branchId }, function (data) {
+
+        let html = '<option value="">-- Select Specialization --</option>';
+
+        $.each(data, function (_, item) {
+            html += `<option value="${item.id}">${item.name}</option>`;
+        });
+
+        $("#SpecializationId").html(html);
+    });
+});*@
+
+
+        $("form").submit(function () {
+
+            if ($("#IsOtpVerified").val() !== "true") {
+                alert("Please verify OTP before submitting the form.");
+                return false;
+            }
+
+        });
+
+    </script>
+    <script>
+        function toggleButtons(disabled) {
+           
+            $("#btnGetOTP").prop("disabled", disabled);
+        }
+
+        function clearInputs() {
+            $("#Email").val('');
+            $("#HomeNumber").val('');
+            $("#EnrollementNumber").val('');
+        }
+
+        function checkIntern() {
+
+            var model = {
+                Email: $("#Email").val(),
+                HomeNumber: $("#HomeNumber").val(),
+                EnrollementNumber: $("#EnrollementNumber").val()
+            };
+
+            if (!model.Email && !model.HomeNumber && !model.EnrollementNumber)
+                return;
+
+            $.ajax({
+                url: '@Url.Action("IsInternExists", "Intern")',
+                type: 'POST',
+                data: model,
+                success: function (appNo) {
+
+                        if (appNo) {
+                            alert("Application already exists with Email/Mobile Number /Enrollment Number.\nApplication Number with : " + appNo);
+
+                            clearInputs();
+                            toggleButtons(true);
+
+                        $("#Email").focus();
+                        }
+                        else {
+                            toggleButtons(false);
+                        }
+                    }
+                });
+        }
+
+        $("#Email, #HomeNumber, #EnrollementNumber").on("focusout", function () {
+            checkIntern();
+        });
+    </script>
+
+
+</body>
+</html>

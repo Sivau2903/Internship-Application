@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="LMSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="InternshipApplications">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="100" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="20" />
+          <Property Name="BirthDate" Type="datetime" />
+          <Property Name="Email" Type="nvarchar" MaxLength="200" />
+          <Property Name="HomeNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="PermStreet1" Type="nvarchar" MaxLength="200" />
+          <Property Name="PermStreet2" Type="nvarchar" MaxLength="200" />
+          <Property Name="PermCity" Type="nvarchar" MaxLength="100" />
+          <Property Name="PermState" Type="nvarchar" MaxLength="100" />
+          <Property Name="PermPostal" Type="nvarchar" MaxLength="20" />
+          <Property Name="CollegeName" Type="nvarchar" MaxLength="200" />
+          <Property Name="CompletionYear" Type="int" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="ApplicationNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="CvFileName" Type="nvarchar" MaxLength="255" />
+          <Property Name="CoverLetterFileName" Type="nvarchar" MaxLength="255" />
+          <Property Name="WhyThisInternship" Type="char" MaxLength="255" />
+          <Property Name="CGPA" Type="decimal" Precision="4" Scale="2" />
+          <Property Name="InternshipTrack" Type="nvarchar" MaxLength="250" />
+          <Property Name="UniversityMentor" Type="nvarchar" MaxLength="255" />
+          <Property Name="IsSelected" Type="bit" />
+          <Property Name="EnrollementNumber" Type="nvarchar" MaxLength="450" />
+          <Property Name="Branch" Type="nvarchar" MaxLength="100" />
+          <Property Name="Program" Type="nvarchar" MaxLength="100" />
+          <Property Name="Specialization" Type="nvarchar" MaxLength="250" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'LMS.dbo.tblUsers' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="tblUsers">
+          <Key>
+            <PropertyRef Name="UserID" />
+            <PropertyRef Name="Username" />
+            <PropertyRef Name="PasswordHash" />
+            <PropertyRef Name="PasswordSalt" />
+            <PropertyRef Name="RequirePasswordReset" />
+            <PropertyRef Name="TwoFactorEnabled" />
+            <PropertyRef Name="IsActive" />
+            <PropertyRef Name="IsLocked" />
+            <PropertyRef Name="CreatedDate" />
+            <PropertyRef Name="RowVersion" />
+          </Key>
+          <Property Name="UserID" Type="nvarchar" MaxLength="450" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="256" />
+          <Property Name="Username" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="PasswordSalt" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="SecurityStamp" Type="nvarchar" MaxLength="200" />
+          <Property Name="RequirePasswordReset" Type="bit" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="bit" Nullable="false" />
+          <Property Name="LastPasswordChangedDate" Type="datetime2" Precision="7" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="IsLocked" Type="bit" Nullable="false" />
+          <Property Name="LockoutEndDate" Type="datetime2" Precision="7" />
+          <Property Name="CreatedDate" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="CreatedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="ModifiedDate" Type="datetime2" Precision="7" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="ModifiedIPAddress" Type="varchar" MaxLength="45" />
+          <Property Name="PasswordHistory" Type="nvarchar(max)" />
+          <Property Name="FailedLoginAttempts" Type="int" />
+          <Property Name="LastLoginDate" Type="datetime2" Precision="7" />
+          <Property Name="PasswordExpiryDate" Type="datetime2" Precision="7" />
+          <Property Name="MustChangePassword" Type="bit" />
+          <Property Name="RowVersion" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+          <Property Name="EmployeeorStudentID" Type="nvarchar" MaxLength="50" />
+          <Property Name="MobileNumber" Type="nvarchar" MaxLength="15" />
+        </EntityType>
+        <EntityContainer Name="LMSModelStoreContainer">
+          <EntitySet Name="InternshipApplications" EntityType="Self.InternshipApplications" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblUsers" EntityType="Self.tblUsers" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [tblUsers].[UserID] AS [UserID], 
+    [tblUsers].[Email] AS [Email], 
+    [tblUsers].[Username] AS [Username], 
+    [tblUsers].[PasswordHash] AS [PasswordHash], 
+    [tblUsers].[PasswordSalt] AS [PasswordSalt], 
+    [tblUsers].[SecurityStamp] AS [SecurityStamp], 
+    [tblUsers].[RequirePasswordReset] AS [RequirePasswordReset], 
+    [tblUsers].[TwoFactorEnabled] AS [TwoFactorEnabled], 
+    [tblUsers].[LastPasswordChangedDate] AS [LastPasswordChangedDate], 
+    [tblUsers].[IsActive] AS [IsActive], 
+    [tblUsers].[IsLocked] AS [IsLocked], 
+    [tblUsers].[LockoutEndDate] AS [LockoutEndDate], 
+    [tblUsers].[CreatedDate] AS [CreatedDate], 
+    [tblUsers].[CreatedBy] AS [CreatedBy], 
+    [tblUsers].[CreatedIPAddress] AS [CreatedIPAddress], 
+    [tblUsers].[ModifiedDate] AS [ModifiedDate], 
+    [tblUsers].[ModifiedBy] AS [ModifiedBy], 
+    [tblUsers].[ModifiedIPAddress] AS [ModifiedIPAddress], 
+    [tblUsers].[PasswordHistory] AS [PasswordHistory], 
+    [tblUsers].[FailedLoginAttempts] AS [FailedLoginAttempts], 
+    [tblUsers].[LastLoginDate] AS [LastLoginDate], 
+    [tblUsers].[PasswordExpiryDate] AS [PasswordExpiryDate], 
+    [tblUsers].[MustChangePassword] AS [MustChangePassword], 
+    [tblUsers].[RowVersion] AS [RowVersion], 
+    [tblUsers].[EmployeeorStudentID] AS [EmployeeorStudentID], 
+    [tblUsers].[MobileNumber] AS [MobileNumber]
+    FROM [dbo].[tblUsers] AS [tblUsers]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LMSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="LMSEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tblUsers" EntityType="LMSModel.tblUser" />
+          <EntitySet Name="InternshipApplications" EntityType="LMSModel.InternshipApplication" />
+        </EntityContainer>
+        <EntityType Name="tblUser">
+          <Key>
+            <PropertyRef Name="UserID" />
+            <PropertyRef Name="Username" />
+            <PropertyRef Name="PasswordHash" />
+            <PropertyRef Name="PasswordSalt" />
+            <PropertyRef Name="RequirePasswordReset" />
+            <PropertyRef Name="TwoFactorEnabled" />
+            <PropertyRef Name="IsActive" />
+            <PropertyRef Name="IsLocked" />
+            <PropertyRef Name="CreatedDate" />
+            <PropertyRef Name="RowVersion" />
+          </Key>
+          <Property Name="UserID" Type="String" Nullable="false" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="Username" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordSalt" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="SecurityStamp" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RequirePasswordReset" Type="Boolean" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="LastPasswordChangedDate" Type="DateTime" Precision="7" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="IsLocked" Type="Boolean" Nullable="false" />
+          <Property Name="LockoutEndDate" Type="DateTime" Precision="7" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="7" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedIPAddress" Type="String" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Name="PasswordHistory" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FailedLoginAttempts" Type="Int32" />
+          <Property Name="LastLoginDate" Type="DateTime" Precision="7" />
+          <Property Name="PasswordExpiryDate" Type="DateTime" Precision="7" />
+          <Property Name="MustChangePassword" Type="Boolean" />
+          <Property Name="RowVersion" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="EmployeeorStudentID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="InternshipApplication">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="BirthDate" Type="DateTime" Precision="3" />
+          <Property Name="Email" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="HomeNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PermStreet1" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PermStreet2" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PermCity" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PermState" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PermPostal" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CollegeName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="CompletionYear" Type="Int32" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ApplicationNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CvFileName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CoverLetterFileName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="WhyThisInternship" Type="String" MaxLength="255" FixedLength="true" Unicode="false" />
+          <Property Name="CGPA" Type="Decimal" Precision="4" Scale="2" />
+          <Property Name="InternshipTrack" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="UniversityMentor" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="IsSelected" Type="Boolean" />
+          <Property Name="EnrollementNumber" Type="String" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="Branch" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Program" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Specialization" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="LMSModelStoreContainer" CdmEntityContainer="LMSEntities1">
+          <EntitySetMapping Name="tblUsers">
+            <EntityTypeMapping TypeName="LMSModel.tblUser">
+              <MappingFragment StoreEntitySet="tblUsers">
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="EmployeeorStudentID" ColumnName="EmployeeorStudentID" />
+                <ScalarProperty Name="RowVersion" ColumnName="RowVersion" />
+                <ScalarProperty Name="MustChangePassword" ColumnName="MustChangePassword" />
+                <ScalarProperty Name="PasswordExpiryDate" ColumnName="PasswordExpiryDate" />
+                <ScalarProperty Name="LastLoginDate" ColumnName="LastLoginDate" />
+                <ScalarProperty Name="FailedLoginAttempts" ColumnName="FailedLoginAttempts" />
+                <ScalarProperty Name="PasswordHistory" ColumnName="PasswordHistory" />
+                <ScalarProperty Name="ModifiedIPAddress" ColumnName="ModifiedIPAddress" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="CreatedIPAddress" ColumnName="CreatedIPAddress" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="LockoutEndDate" ColumnName="LockoutEndDate" />
+                <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="LastPasswordChangedDate" ColumnName="LastPasswordChangedDate" />
+                <ScalarProperty Name="TwoFactorEnabled" ColumnName="TwoFactorEnabled" />
+                <ScalarProperty Name="RequirePasswordReset" ColumnName="RequirePasswordReset" />
+                <ScalarProperty Name="SecurityStamp" ColumnName="SecurityStamp" />
+                <ScalarProperty Name="PasswordSalt" ColumnName="PasswordSalt" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InternshipApplications">
+            <EntityTypeMapping TypeName="LMSModel.InternshipApplication">
+              <MappingFragment StoreEntitySet="InternshipApplications">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Specialization" ColumnName="Specialization" />
+                <ScalarProperty Name="Program" ColumnName="Program" />
+                <ScalarProperty Name="Branch" ColumnName="Branch" />
+                <ScalarProperty Name="EnrollementNumber" ColumnName="EnrollementNumber" />
+                <ScalarProperty Name="IsSelected" ColumnName="IsSelected" />
+                <ScalarProperty Name="UniversityMentor" ColumnName="UniversityMentor" />
+                <ScalarProperty Name="InternshipTrack" ColumnName="InternshipTrack" />
+                <ScalarProperty Name="CGPA" ColumnName="CGPA" />
+                <ScalarProperty Name="WhyThisInternship" ColumnName="WhyThisInternship" />
+                <ScalarProperty Name="CoverLetterFileName" ColumnName="CoverLetterFileName" />
+                <ScalarProperty Name="CvFileName" ColumnName="CvFileName" />
+                <ScalarProperty Name="ApplicationNumber" ColumnName="ApplicationNumber" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CompletionYear" ColumnName="CompletionYear" />
+                <ScalarProperty Name="CollegeName" ColumnName="CollegeName" />
+                <ScalarProperty Name="PermPostal" ColumnName="PermPostal" />
+                <ScalarProperty Name="PermState" ColumnName="PermState" />
+                <ScalarProperty Name="PermCity" ColumnName="PermCity" />
+                <ScalarProperty Name="PermStreet2" ColumnName="PermStreet2" />
+                <ScalarProperty Name="PermStreet1" ColumnName="PermStreet1" />
+                <ScalarProperty Name="HomeNumber" ColumnName="HomeNumber" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

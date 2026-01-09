@@ -1,0 +1,22 @@
+﻿@model Internship.Models.AdminDashboardViewModel
+@{
+    Layout = "~/Views/Shared/_U2ULayout.cshtml"; // Ensure this points to the layout file
+    ViewBag.Title = "Welcome Home";
+}
+<style>
+    @@media (min-width: 1200px) {
+    .display-3 {
+        font-size: 2rem;
+    }
+}
+</style>
+
+<div class="jumbotron bg-white p-5 rounded shadow-sm mb-4">
+    <h5 class="display-3 text-primary">Welcome Back, @Model.AdminName!</h5>
+    <p class="lead">This is your central hub for managing all internship applications. Use the navigation bar above to quickly access different sections.</p>
+    <hr class="my-4">
+    <a class="btn btn-primary btn-lg" href="@Url.Action("Apply", "U2U")" role="button">
+        <i class="bi bi-list-check me-2"></i>  Apply Now
+    </a>
+</div>
+
